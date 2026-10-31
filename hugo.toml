@@ -1,4 +1,4 @@
-baseURL = "https://TU-USUARIO.github.io/"
+baseURL = "https://purpesec.github.io/blog/"
 theme = "LoveIt"
 title = "Mi Blog"
 defaultContentLanguage = "es"
@@ -67,7 +67,7 @@ ignoreErrors = ["error-remote-getjson", "error-missing-instagram-accesstoken"]
   images = ["/logo.png"]
 
   [params.author]
-    name = "Tu Nombre"
+    name = "Anthony Gonzalo Quispe Cordova"
     email = ""
     link = ""
 
@@ -149,7 +149,7 @@ ignoreErrors = ["error-remote-getjson", "error-missing-instagram-accesstoken"]
       paginate = 6
 
   [params.social]
-    GitHub = "TU-USUARIO"
+    GitHub = "purpesec"
     Email = ""
     RSS = true
 
