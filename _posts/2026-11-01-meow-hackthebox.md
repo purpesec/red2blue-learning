@@ -5,7 +5,7 @@ description: "Resuelve Meow de Hack The Box Starting Point paso a paso en españ
 categories: [writeups]
 tags: [htb, starting-point, telnet, nmap, principiante, linux]
 media_subpath: /assets/img/posts/2026-11-01-meow/
-mermaid: true
+
 ---
 
 ## 1. Introducción y datos de la máquina
@@ -174,6 +174,9 @@ cat flag.txt
 
 `cat` puede concatenar archivos y escribir su contenido en la salida estándar. Con un único archivo como este, lo usamos para mostrar su texto en la terminal. `flag.txt` es una ruta relativa: se resuelve desde el directorio donde estamos.
 
+![Sesión root en Meow: ls muestra flag.txt y cat permite leerlo, con la bandera ocultada](02-flag-oculta.png)
+_Lectura de `flag.txt` desde la sesión como root. Valor de la bandera ocultado._
+
 El archivo devuelve la cadena de la bandera. Su valor se omite aquí; en tu sesión, cópialo al campo de entrega de HTB. La captura demuestra su lectura, pero no incluye la confirmación posterior de la plataforma.
 
 ## 7. Qué permitió el acceso y cómo corregirlo
@@ -200,18 +203,10 @@ De este recorrido podemos llevarnos varias distinciones para otros laboratorios:
 
 ### Resumen del recorrido
 
-```mermaid
-flowchart TD
-    A[Acceso a la red del laboratorio] --> B[Escanear puertos TCP con Nmap]
-    B --> C[Puerto 23 TCP abierto]
-    C --> D[Conectar con el cliente Telnet]
-    D --> E[El servidor solicita un usuario]
-    E --> F[Probar root en este laboratorio]
-    F --> G[El servidor acepta el acceso sin pedir contraseña]
-    G --> H[Shell remota como root]
-    H --> I[Listar archivos con ls]
-    I --> J[Leer flag.txt con cat]
-```
+![Flujo de Meow: Nmap descubre el puerto 23, Telnet conecta, root accede sin contraseña y permite leer flag.txt](meow-flujo.svg)
+_El acceso inicial ya es privilegiado; no hay una fase de escalada._
+
+[Descargar el diagrama editable en Excalidraw]({{ '/assets/img/posts/2026-11-01-meow/meow-flujo.excalidraw' | relative_url }}).
 
 ## 9. Referencias
 
