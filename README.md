@@ -1,4 +1,4 @@
-# PurpSec — Jekyll + Chirpy
+# Purpe — Jekyll + Chirpy
 
 Blog de ciberseguridad en español: **writeups, reseñas y certificaciones**.
 
@@ -65,7 +65,7 @@ baseurl: "/blog"
 
 ## Contenido y configuración
 
-- `_config.yml`: identidad PurpSec, idioma `es-ES`, zona `Europe/Madrid`, sidebar,
+- `_config.yml`: identidad Purpe, idioma `es-ES`, zona `Europe/Madrid`, sidebar,
   modo oscuro, TOC y configuración nativa de Chirpy. `theme_mode: dark` fija el
   tema oscuro y oculta el selector nativo; déjalo vacío si prefieres seguir el
   sistema y permitir el selector claro/oscuro.

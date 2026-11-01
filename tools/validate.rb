@@ -28,7 +28,7 @@ check(config['baseurl'] == '/blog', 'baseurl incorrecto')
 check(config['lang'] == 'es-ES', 'Idioma incorrecto')
 check(config['theme_mode'] == 'dark', 'Modo oscuro no configurado')
 check(config['toc'] == true, 'TOC desactivado')
-check(config.dig('social', 'name') == 'PurpSec', 'Autor incorrecto')
+check(config.dig('social', 'name') == 'Purpe', 'Autor incorrecto')
 check(config['plugins'].include?('jekyll-redirect-from'), 'Falta soporte de redirecciones')
 check(File.exist?(config['avatar'].delete_prefix('/')), 'Avatar inexistente')
 
