@@ -46,8 +46,8 @@ posts.each do |path|
   check(data['categories'].is_a?(Array) && !data['categories'].empty?, "Faltan categorías: #{path}")
   categories.concat(data['categories'])
 end
-check((categories.uniq - %w[certificaciones resenas writeups]).empty?, 'Categorías incorrectas')
-%w[about archives categories tags].each { |tab| front_matter("_tabs/#{tab}.md") }
+check((categories.uniq - %w[certificaciones laboratorios resenas writeups]).empty?, 'Categorías incorrectas')
+%w[archives categories tags laboratorios].each { |tab| front_matter("_tabs/#{tab}.md") }
 Dir['legacy/*.html'].each do |path|
   data = front_matter(path)
   check(data['permalink'].start_with?('/'), "Alias inválido: #{path}")

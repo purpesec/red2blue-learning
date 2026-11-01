@@ -70,10 +70,12 @@ baseurl: "/blog"
   tema oscuro y oculta el selector nativo; déjalo vacío si prefieres seguir el
   sistema y permitir el selector claro/oscuro.
 - `_posts/`: artículos `AAAA-MM-DD-slug.md`, con `date`, `title`, `description`,
-  `categories` y `tags`. Las categorías son `writeups`, `resenas` y
-  `certificaciones` (sin tildes en las URL).
-- `_tabs/`: Acerca de, Categorías, Etiquetas y Archivo, con textos de navegación
-  traducidos por el locale español del tema.
+  `categories` y `tags`. Las categorías son `writeups`, `resenas`,
+  `certificaciones` y `laboratorios` (sin tildes en las URL).
+- `_tabs/`: Categorías, Etiquetas, Archivo y Laboratorios. Las pestañas nativas
+  usan los textos de navegación del locale español del tema.
+- `/laboratorios/`: reúne automáticamente las publicaciones con
+  `categories: [laboratorios]`. Muestra un aviso mientras no haya contenido.
 - `_data/contact.yml`: enlaces GitHub y Atom en la sidebar. No hay cuentas de
   redes, correo, analítica ni comentarios ficticios configurados.
 - `assets/img/`: avatar (`avatar.jpg`) e iconos; el SVG de PurpSec se conserva.
@@ -85,7 +87,7 @@ se mantienen en `_posts/`; el primer writeup real es Meow de Hack The Box.
 Practica únicamente con autorización y respeta las normas de cada plataforma.
 
 Para enlaces internos nuevos usa filtros de Jekyll, por ejemplo
-`{{ '/about/' | relative_url }}` o `{% post_url 2026-11-01-meow-hackthebox %}`; no escribas
+`{{ '/categories/' | relative_url }}` o `{% post_url 2026-11-01-meow-hackthebox %}`; no escribas
 `/blog` dentro de cada enlace. El buscador se genera con las entradas públicas.
 El TOC depende de los encabezados; los bloques de código Markdown usan Rouge y
 las funciones nativas del tema.
@@ -111,8 +113,8 @@ dependencias instaladas: `bundle exec ruby tools/test-post-images.rb`.
 
 ## Compatibilidad con rutas anteriores
 
-Se conservan `/posts/<slug>/` y `/about/`; GitHub Pages normaliza las peticiones
-sin barra final a esas rutas de directorio. Hay alias de `/sobre-mi/`, de las
+Se conserva `/posts/<slug>/`; GitHub Pages normaliza las peticiones
+sin barra final a esas rutas de directorio. Hay alias de las
 antiguas rutas de writeups y de su etiqueta con mayúscula mediante
 `jekyll-redirect-from`. Los alias de reseñas y certificaciones se retiraron
 junto con sus publicaciones de ejemplo. Los demás tags mantienen
