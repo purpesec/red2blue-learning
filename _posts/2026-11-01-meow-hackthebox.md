@@ -1,5 +1,5 @@
 ---
-title: "Meow HTB: guía paso a paso"
+title: "Meow HTB: Writeup"
 date: 2026-11-01 16:30:00 -0500
 description: "Resuelve Meow de Hack The Box Starting Point paso a paso en español. Aprende a enumerar con Nmap, conectar por Telnet y entender el acceso como root sin contraseña."
 categories: [writeups]
@@ -8,28 +8,29 @@ media_subpath: /assets/img/posts/2026-11-01-meow/
 mermaid: true
 ---
 
+## 1. Introducción y datos de la máquina
+
 Para empezar con los writeups, vamos con Meow, de Starting Point en Hack The Box. El recorrido es corto: encontramos un puerto abierto, nos conectamos y conseguimos una terminal como `root`. Lo interesante está en entender qué ocurre entre esos pasos.
 
 Trabajamos únicamente contra la máquina del laboratorio autorizado. La IP de esta sesión es `10.129.156.102`; si repites el ejercicio, usa la que HTB te asigne. La flag queda fuera del artículo para que puedas obtenerla por tu cuenta.
 
-## El recorrido
+| Dato | Valor |
+| --- | --- |
+| Máquina | Meow |
+| Plataforma | Hack The Box, Starting Point |
+| Sistema operativo | Linux; el banner de acceso muestra Ubuntu 20.04.2 LTS |
+| IP de esta sesión | `10.129.156.102` |
+| Temas | Enumeración TCP, Telnet y acceso privilegiado sin contraseña |
 
-```mermaid
-flowchart TD
-    A[Acceso a la red del laboratorio] --> B[Escanear puertos TCP con Nmap]
-    B --> C[Puerto 23 TCP abierto]
-    C --> D[Conectar con el cliente Telnet]
-    D --> E[El servidor solicita un usuario]
-    E --> F[Probar root en este laboratorio]
-    F --> G[El servidor acepta el acceso sin pedir contraseña]
-    G --> H[Shell remota como root]
-    H --> I[Listar archivos con ls]
-    I --> J[Leer flag.txt con cat]
-```
+## 2. Preparación
+
+Para seguir el recorrido necesitamos la máquina Meow iniciada, acceso a su red y los clientes Nmap y Telnet disponibles. En esta sesión trabajamos desde Kali Linux.
 
 Antes del escaneo necesitamos una ruta hacia la red de Starting Point, mediante la VPN correspondiente o el entorno Pwnbox de HTB. Las capturas empiezan con la máquina ya accesible; no muestran la preparación de esa conexión.
 
-## 1. Encontrar qué está escuchando
+## 3. Reconocimiento y enumeración
+
+### Encontrar qué está escuchando
 
 Una dirección IP identifica un equipo dentro de una red. Los puertos permiten distinguir los servicios que ese equipo ofrece: un servidor puede atender conexiones web en un puerto y sesiones remotas en otro.
 
@@ -69,7 +70,7 @@ Hay un matiz importante: **este comando no incluye `-sV`**. La etiqueta `telnet`
 
 La salida también registra 65328 puertos cerrados y 206 filtrados, y advierte que algunos cerrados podrían aparecer como filtrados por la limitación de respuestas RST. Un puerto cerrado responde que no hay un servicio escuchando. Uno filtrado no ofrece una respuesta suficiente para decidir, por ejemplo debido a un filtro o a paquetes descartados. No hay que interpretar todos los puertos ausentes de la tabla como cerrados.
 
-## 2. Qué es Telnet y para qué sirve
+### Qué es Telnet y para qué sirve
 
 Telnet permite mantener una sesión de terminal remota a través de la red. Nuestro cliente se conecta a un servidor, muestra el texto que recibe y envía lo que escribimos. Su puerto convencional es el **23 TCP**, aunque un administrador puede configurarlo en otro.
 
@@ -79,7 +80,9 @@ Telnet clásico no cifra la sesión. Alguien con capacidad de capturar ese tráf
 
 **Usar Telnet y permitir entrar sin contraseña son problemas distintos.** Una conexión Telnet puede exigir credenciales. En Meow, además del transporte sin cifrar, el inicio de sesión acepta una cuenta privilegiada sin pedir contraseña. Cambiar solo el protocolo no basta para corregir una política de autenticación insegura.
 
-## 3. Abrir la conexión
+## 4. Acceso inicial
+
+### Abrir la conexión
 
 Desde la terminal local ejecutamos:
 
@@ -107,7 +110,7 @@ Meow login:
 
 Ese prompt lo envía el equipo remoto. Nos está pidiendo el nombre de una cuenta, no un comando para ejecutar.
 
-## 4. Por qué probamos root y por qué funciona
+### Por qué probamos root y por qué funciona
 
 En Linux, `root` es la cuenta de superusuario, normalmente con UID 0. Tiene permisos administrativos amplios: puede modificar la configuración del sistema y acceder a archivos que una cuenta común no podría leer.
 
@@ -118,7 +121,7 @@ Meow login: root
 Welcome to Ubuntu 20.04.2 LTS (GNU/Linux 5.4.0-77-generic x86_64)
 ```
 
-La captura pasa directamente del nombre de usuario al mensaje de bienvenida. **No aparece una petición de contraseña**; no hace falta inventar un paso de pulsar Enter ante `Password:`.
+La captura pasa directamente del nombre de usuario al mensaje de bienvenida. **El servidor no solicita una contraseña** antes de permitir el acceso.
 
 El resultado demuestra que este inicio de sesión acepta `root` sin solicitar una contraseña. No vemos la configuración interna de autenticación, así que no podemos asegurar solo con esta captura si la causa exacta está en la cuenta, PAM o la configuración del servicio. Para el recorrido basta con el hecho observable: el acceso remoto entrega una sesión privilegiada sin ese control.
 
@@ -143,7 +146,13 @@ El prompt es configurable. En una comprobación más completa podríamos usar `w
 
 Desde este momento, lo que escribimos se ejecuta en Meow. Kali sigue siendo el cliente que muestra la sesión.
 
-## 5. Encontrar y leer la flag
+## 5. Escalada de privilegios
+
+No necesitamos escalar privilegios porque el acceso inicial ya es como `root`. Una escalada sería pasar de una cuenta con permisos limitados a otra con más privilegios; ese paso no existe en este recorrido.
+
+## 6. Obtención del objetivo
+
+### Encontrar y leer la flag
 
 Listamos el directorio actual:
 
@@ -167,9 +176,7 @@ cat flag.txt
 
 El archivo devuelve la cadena de la bandera. Su valor se omite aquí; en tu sesión, cópialo al campo de entrega de HTB. La captura demuestra su lectura, pero no incluye la confirmación posterior de la plataforma.
 
-No necesitamos escalar privilegios porque el acceso inicial ya es como `root`. Una escalada sería pasar de una cuenta con permisos limitados a otra con más privilegios; ese paso no existe en este recorrido.
-
-## Qué corregiríamos en un sistema real
+## 7. Qué permitió el acceso y cómo corregirlo
 
 El hallazgo combina un servicio de acceso remoto sin cifrado con un inicio de sesión privilegiado sin contraseña. Las medidas deben cubrir ambos aspectos:
 
@@ -180,7 +187,33 @@ El hallazgo combina un servicio de acceso remoto sin cifrado con un inicio de se
 
 Un firewall puede reducir quién llega al servicio, pero no corrige por sí solo una autenticación defectuosa. Del mismo modo, cifrar el canal protege el tráfico y no sustituye los controles de acceso.
 
-## Referencias para seguir practicando
+## 8. Qué aprendimos
+
+El escaneo nos dio un punto de entrada: el puerto 23 TCP. La conexión confirmó un servicio interactivo y el inicio de sesión aceptó `root` sin pedir contraseña. Cada resultado justificó el siguiente paso; la etiqueta del puerto por sí sola no demostraba que pudiéramos entrar.
+
+De este recorrido podemos llevarnos varias distinciones para otros laboratorios:
+
+- Un puerto abierto indica un servicio accesible, no necesariamente una vulnerabilidad.
+- Conectar por TCP e iniciar sesión son pasos distintos.
+- El cifrado del transporte y la autenticación resuelven problemas diferentes.
+- La enumeración y las comprobaciones necesarias dependen de los permisos que ya tenemos; aquí no hubo que escalar privilegios.
+
+### Resumen del recorrido
+
+```mermaid
+flowchart TD
+    A[Acceso a la red del laboratorio] --> B[Escanear puertos TCP con Nmap]
+    B --> C[Puerto 23 TCP abierto]
+    C --> D[Conectar con el cliente Telnet]
+    D --> E[El servidor solicita un usuario]
+    E --> F[Probar root en este laboratorio]
+    F --> G[El servidor acepta el acceso sin pedir contraseña]
+    G --> H[Shell remota como root]
+    H --> I[Listar archivos con ls]
+    I --> J[Leer flag.txt con cat]
+```
+
+## 9. Referencias
 
 - [Manual de Nmap: descubrimiento de hosts](https://nmap.org/book/man-host-discovery.html).
 - [Manual de Nmap: puertos y detección de servicios](https://nmap.org/book/man-version-detection.html).
