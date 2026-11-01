@@ -80,15 +80,12 @@ baseurl: "/blog"
 - `tools/validate.rb`: revisión estructural que solo requiere Ruby; no compila
   Jekyll ni verifica enlaces generados.
 
-Los **tres artículos migrados son ejemplos editoriales**, no experiencias
-personales, certificaciones obtenidas, reseñas contrastadas ni resultados de
-laboratorios verificados. Se conservan sus cuerpos y fechas originales; las
-frases en primera persona pertenecen a la plantilla. Revisa los datos técnicos,
-los términos de las plataformas y el contenido antes de presentarlos como reales.
-Practica únicamente con autorización.
+Los tres artículos de ejemplo de la migración fueron retirados. Las publicaciones
+se mantienen en `_posts/`; el primer writeup real es Meow de Hack The Box.
+Practica únicamente con autorización y respeta las normas de cada plataforma.
 
 Para enlaces internos nuevos usa filtros de Jekyll, por ejemplo
-`{{ '/about/' | relative_url }}` o `{% post_url 2026-10-31-ejpt %}`; no escribas
+`{{ '/about/' | relative_url }}` o `{% post_url 2026-11-01-meow-hackthebox %}`; no escribas
 `/blog` dentro de cada enlace. El buscador se genera con las entradas públicas.
 El TOC depende de los encabezados; los bloques de código Markdown usan Rouge y
 las funciones nativas del tema.
@@ -97,8 +94,9 @@ las funciones nativas del tema.
 
 Se conservan `/posts/<slug>/` y `/about/`; GitHub Pages normaliza las peticiones
 sin barra final a esas rutas de directorio. Hay alias de `/sobre-mi/`, de las
-antiguas rutas por categoría y de las etiquetas de categoría con mayúsculas
-(y `certificaciones`) mediante `jekyll-redirect-from`. Los demás tags mantienen
+antiguas rutas de writeups y de su etiqueta con mayúscula mediante
+`jekyll-redirect-from`. Los alias de reseñas y certificaciones se retiraron
+junto con sus publicaciones de ejemplo. Los demás tags mantienen
 sus slugs. Los alias son redirecciones HTML del sitio estático, no respuestas
 HTTP 301 del servidor.
 
