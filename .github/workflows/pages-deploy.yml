@@ -27,6 +27,8 @@ jobs:
         with:
           ruby-version: '3.4'
           bundler-cache: true
+      - name: Probar optimización de imágenes
+        run: bundle exec ruby tools/test-post-images.rb
       # Nest the output so html-proofer resolves /blog/ links locally.
       - name: Compilar
         run: bundle exec jekyll build --baseurl /blog --destination _site/blog --trace

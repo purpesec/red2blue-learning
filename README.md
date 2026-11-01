@@ -90,6 +90,25 @@ Para enlaces internos nuevos usa filtros de Jekyll, por ejemplo
 El TOC depende de los encabezados; los bloques de código Markdown usan Rouge y
 las funciones nativas del tema.
 
+## Carga de imágenes en los posts
+
+`_plugins/post-images.rb` aplica estos valores automáticamente al compilar:
+
+- Primera imagen del cuerpo: `loading="eager"` y `fetchpriority="high"`.
+- Imágenes posteriores: `loading="lazy"`.
+- Decodificación asíncrona y dimensiones de archivos locales PNG, JPEG y SVG,
+  para reservar espacio antes de la descarga. Se respetan las dimensiones
+  escritas por el autor; si solo hay una, se calcula la otra proporcionalmente.
+
+No hace falta añadir atributos a cada publicación. El plugin no descarga imágenes
+externas, no cambia el avatar ni modifica los archivos de imagen. Otros formatos
+mantienen sus dimensiones explícitas, si las tienen. Usa archivos optimizados:
+esta configuración mejora la prioridad de carga, no reduce su peso ni elimina
+la caché del navegador.
+
+Las pruebas se ejecutan en CI antes del build. Para correrlas localmente con las
+dependencias instaladas: `bundle exec ruby tools/test-post-images.rb`.
+
 ## Compatibilidad con rutas anteriores
 
 Se conservan `/posts/<slug>/` y `/about/`; GitHub Pages normaliza las peticiones
