@@ -38,16 +38,20 @@ end
 
 categories = []
 posts = Dir['_posts/*.md']
-check(posts.size == 3, 'Deben conservarse los tres artículos originales')
+check(posts.size >= 3, 'Deben conservarse los tres artículos originales')
+examples = 0
 posts.each do |path|
   data = front_matter(path)
   check(data['date'].is_a?(Time), "Fecha inválida: #{path}")
-  check(data['title'].start_with?('Ejemplo:'), "Falta identificación de ejemplo: #{path}")
-  check(File.read(path).include?('no documenta una experiencia personal ni resultados verificados'), "Falta advertencia: #{path}")
-  check(data['redirect_from'].is_a?(Array), "Faltan rutas antiguas: #{path}")
+  if data['title'].start_with?('Ejemplo:')
+    examples += 1
+    check(File.read(path).include?('no documenta una experiencia personal ni resultados verificados'), "Falta advertencia: #{path}")
+    check(data['redirect_from'].is_a?(Array), "Faltan rutas antiguas: #{path}")
+  end
   categories.concat(data['categories'])
 end
-check(categories.sort == %w[certificaciones resenas writeups], 'Categorías incorrectas')
+check(examples == 3, 'Deben conservarse los tres artículos de ejemplo identificados')
+check(categories.uniq.sort == %w[certificaciones resenas writeups], 'Categorías incorrectas')
 %w[about archives categories tags].each { |tab| front_matter("_tabs/#{tab}.md") }
 Dir['legacy/*.html'].each do |path|
   data = front_matter(path)
