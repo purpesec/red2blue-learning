@@ -22,7 +22,6 @@ Trabajamos únicamente contra la máquina del laboratorio autorizado. La IP de e
 | IP de esta sesión | `10.129.156.102` |
 | Temas | Enumeración TCP, Telnet y acceso privilegiado sin contraseña |
 
-![Arquitectura del laboratorio: Kali conecta al servicio Telnet de Meow en el puerto 23; el login acepta root sin contraseña y permite acceder a flag.txt](meow-arquitectura.svg)
 
 ## 2. Preparación
 
@@ -203,6 +202,8 @@ De este recorrido podemos llevarnos varias distinciones para otros laboratorios:
 - El cifrado del transporte y la autenticación resuelven problemas diferentes.
 - La enumeración y las comprobaciones necesarias dependen de los permisos que ya tenemos; aquí no hubo que escalar privilegios.
 
+
+![Arquitectura del laboratorio: Kali conecta al servicio Telnet de Meow en el puerto 23; el login acepta root sin contraseña y permite acceder a flag.txt](meow-arquitectura.svg)
 
 ## 9. Referencias
 
