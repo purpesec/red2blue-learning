@@ -76,7 +76,7 @@ baseurl: "/blog"
   traducidos por el locale español del tema.
 - `_data/contact.yml`: enlaces GitHub y Atom en la sidebar. No hay cuentas de
   redes, correo, analítica ni comentarios ficticios configurados.
-- `assets/img/`: avatar e iconos basados en el SVG de PurpSec conservado.
+- `assets/img/`: avatar (`avatar.jpg`) e iconos; el SVG de PurpSec se conserva.
 - `tools/validate.rb`: revisión estructural que solo requiere Ruby; no compila
   Jekyll ni verifica enlaces generados.
 
