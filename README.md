@@ -71,7 +71,8 @@ baseurl: "/blog"
   sistema y permitir el selector claro/oscuro.
 - `_posts/`: artículos `AAAA-MM-DD-slug.md`, con `date`, `title`, `description`,
   `categories` y `tags`. Las categorías son `writeups`, `resenas`,
-  `certificaciones`, `laboratorios` y `guias` (sin tildes en las URL).
+  `certificaciones`, `laboratorios`, `guias` y `Learning`. En `Learning`, la
+  segunda categoría identifica el área, por ejemplo `Análisis de malware`.
 - `_tabs/`: Categorías, Etiquetas y Archivo, con textos de navegación
   traducidos por el locale español del tema.
 - Laboratorios es una categoría, no una pestaña del menú. Aparecerá en
@@ -113,7 +114,10 @@ dependencias instaladas: `bundle exec ruby tools/test-post-images.rb`.
 
 ### Guías técnicas
 
-Las guías usan la categoría `guias` y etiquetas específicas de las tecnologías.
+Las publicaciones de aprendizaje usan la categoría `Learning` y una segunda
+categoría para el área, por ejemplo `categories: [Learning, "Análisis de malware"]`.
+Las etiquetas identifican tecnologías y temas concretos. La categoría `guias`
+queda disponible para guías que no pertenezcan a un área de aprendizaje.
 Mantienen el front matter común. Los posts de montaje siguen el recorrido desde
 la máquina vacía hasta el entorno comprobado, con encabezados concretos para cada
 fase. Los recursos y decisiones se explican donde se usan, y los errores junto
