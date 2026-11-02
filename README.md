@@ -71,7 +71,7 @@ baseurl: "/blog"
   sistema y permitir el selector claro/oscuro.
 - `_posts/`: artículos `AAAA-MM-DD-slug.md`, con `date`, `title`, `description`,
   `categories` y `tags`. Las categorías son `writeups`, `resenas`,
-  `certificaciones` y `laboratorios` (sin tildes en las URL).
+  `certificaciones`, `laboratorios` y `guias` (sin tildes en las URL).
 - `_tabs/`: Categorías, Etiquetas y Archivo, con textos de navegación
   traducidos por el locale español del tema.
 - Laboratorios es una categoría, no una pestaña del menú. Aparecerá en
@@ -110,6 +110,18 @@ la caché del navegador.
 
 Las pruebas se ejecutan en CI antes del build. Para correrlas localmente con las
 dependencias instaladas: `bundle exec ruby tools/test-post-images.rb`.
+
+### Guías técnicas
+
+Las guías usan la categoría `guias` y etiquetas específicas de las tecnologías.
+Mantienen el front matter común. Los posts de montaje siguen el recorrido desde
+la máquina vacía hasta el entorno comprobado, con encabezados concretos para cada
+fase. Los recursos y decisiones se explican donde se usan, y los errores junto
+al paso afectado, sin imponer secciones de objetivos, alcance o conclusiones.
+Incluyen advertencias donde una acción afecte a la seguridad y distinguen los
+resultados esperados de las comprobaciones realmente ejecutadas. Las cifras
+recomendadas no se presentan como requisitos oficiales ni se atribuyen al autor
+experiencias que no estén documentadas.
 
 ## Compatibilidad con rutas anteriores
 

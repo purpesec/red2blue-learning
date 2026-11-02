@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="1112" viewBox="0 0 660 1112" role="img" aria-labelledby="flare-montaje-title flare-montaje-desc">
+  <title id="flare-montaje-title">FLARE-VM: del Windows limpio al laboratorio aislado</title>
+  <desc id="flare-montaje-desc">El montaje comienza con Windows y una instantánea limpia. FLARE-VM se instala con conexión NAT y sin muestras. Después se apaga la máquina, se cambia a red interna o se desconecta el adaptador, se comprueban las herramientas y se guarda una base aislada que se restaura antes de cada práctica.</desc>
+  <defs>
+    <marker id="flare-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0 0 8 3 0 6" fill="#253047"/></marker>
+    <style>
+      text { font-family: 'Segoe Print', 'Comic Sans MS', sans-serif; text-anchor: middle; fill: #253047; }
+      .heading { font-size: 28px; font-weight: 600; }
+      .label { font-size: 20px; font-weight: 600; }
+      .detail { font-size: 20px; }
+      .note { font-size: 16px; fill: #596579; }
+      .box { stroke: #253047; stroke-width: 2; stroke-linejoin: round; }
+      .arrow { fill: none; stroke: #253047; stroke-width: 2; stroke-linecap: round; marker-end: url(#flare-arrow); }
+    </style>
+  </defs>
+  <rect width="660" height="1112" rx="16" fill="#fbfaf7"/>
+  <text x="330" y="48" class="heading">FLARE-VM / MONTAJE DEL LAB</text>
+  <text x="330" y="84" class="note">Instalación con Internet · Prácticas sin salida externa</text>
+  <path class="arrow" d="M330 244 V280"/>
+  <path class="arrow" d="M330 412 V448"/>
+  <path class="arrow" d="M330 580 V616"/>
+  <path class="arrow" d="M330 748 V784"/>
+  <path class="arrow" d="M330 916 V952"/>
+  <path class="box" fill="#dbeafe" d="M84 124 Q330 122 576 124 Q590 124 590 138 L588 226 Q590 240 576 240 L84 242 Q70 240 70 226 L72 138 Q70 124 84 124Z"/>
+  <text x="330" y="160" class="label">01 / PREPARAR WINDOWS</text>
+  <text x="330" y="196" class="detail">VM x64 y cuenta de laboratorio</text>
+  <text x="330" y="224" class="note">Sin carpetas ni portapapeles compartidos</text>
+  <path class="box" fill="#dbeafe" d="M84 292 Q330 290 576 292 Q590 292 590 306 L588 394 Q590 408 576 408 L84 410 Q70 408 70 394 L72 306 Q70 292 84 292Z"/>
+  <text x="330" y="328" class="label">02 / GUARDAR WINDOWS LIMPIO</text>
+  <text x="330" y="364" class="detail">Snapshot antes de instalar FLARE-VM</text>
+  <text x="330" y="392" class="note">Punto de retorno si falla la instalación</text>
+  <path class="box" fill="#fff0bf" d="M84 460 Q330 458 576 460 Q590 460 590 474 L588 562 Q590 576 576 576 L84 578 Q70 576 70 562 L72 474 Q70 460 84 460Z"/>
+  <text x="330" y="496" class="label">03 / INSTALAR FLARE-VM</text>
+  <text x="330" y="532" class="detail">NAT para descargar los paquetes</text>
+  <text x="330" y="560" class="note">Sin muestras · Revisar errores y reinicios</text>
+  <path class="box" fill="#ffe0dc" d="M84 628 Q330 626 576 628 Q590 628 590 642 L588 730 Q590 744 576 744 L84 746 Q70 744 70 730 L72 642 Q70 628 84 628Z"/>
+  <text x="330" y="664" class="label">04 / APAGAR Y AISLAR</text>
+  <text x="330" y="700" class="detail">Red interna CMA-LAB o desconexión</text>
+  <text x="330" y="728" class="note">Sin NAT, puente ni adaptadores adicionales</text>
+  <path class="box" fill="#dbeafe" d="M84 796 Q330 794 576 796 Q590 796 590 810 L588 898 Q590 912 576 912 L84 914 Q70 912 70 898 L72 810 Q70 796 84 796Z"/>
+  <text x="330" y="832" class="label">05 / COMPROBAR EL ENTORNO</text>
+  <text x="330" y="868" class="detail">Adaptadores, rutas y herramientas</text>
+  <text x="330" y="896" class="note">Prueba de Process Monitor con un proceso benigno</text>
+  <path class="box" fill="#d8f3df" d="M84 964 Q330 962 576 964 Q590 964 590 978 L588 1066 Q590 1080 576 1080 L84 1082 Q70 1080 70 1066 L72 978 Q70 964 84 964Z"/>
+  <text x="330" y="1000" class="label">06 / GUARDAR LA BASE AISLADA</text>
+  <text x="330" y="1036" class="detail">Snapshot de FLARE-VM lista</text>
+  <text x="330" y="1064" class="note">Restaurar y revisar la red antes de cada práctica</text>
+</svg>
