@@ -72,10 +72,10 @@ baseurl: "/blog"
 - `_posts/`: artículos `AAAA-MM-DD-slug.md`, con `date`, `title`, `description`,
   `categories` y `tags`. Las categorías son `writeups`, `resenas`,
   `certificaciones` y `laboratorios` (sin tildes en las URL).
-- `_tabs/`: Categorías, Etiquetas, Archivo y Laboratorios. Las pestañas nativas
-  usan los textos de navegación del locale español del tema.
-- `/laboratorios/`: reúne automáticamente las publicaciones con
-  `categories: [laboratorios]`. Muestra un aviso mientras no haya contenido.
+- `_tabs/`: Categorías, Etiquetas y Archivo, con textos de navegación
+  traducidos por el locale español del tema.
+- Laboratorios es una categoría, no una pestaña del menú. Aparecerá en
+  Categorías al publicar la primera entrada con `categories: [laboratorios]`.
 - `_data/contact.yml`: enlaces GitHub y Atom en la sidebar. No hay cuentas de
   redes, correo, analítica ni comentarios ficticios configurados.
 - `assets/img/`: avatar (`avatar.jpg`) e iconos; el SVG de PurpSec se conserva.
