@@ -34,6 +34,7 @@ Para reproducir las comprobaciones de CI desde Bash/Git Bash:
 
 ```sh
 JEKYLL_ENV=production bundle exec jekyll build --baseurl /blog --destination _site/blog --trace
+bundle exec ruby tools/test-learning.rb _site/blog
 bundle exec htmlproofer _site --disable-external
 ```
 
@@ -72,7 +73,8 @@ baseurl: "/blog"
 - `_posts/`: artículos `AAAA-MM-DD-slug.md`, con `date`, `title`, `description`,
   `categories` y `tags`. Las categorías son `writeups`, `resenas`,
   `certificaciones`, `laboratorios`, `guias` y `Learning`. En `Learning`, la
-  segunda categoría identifica el área, por ejemplo `Análisis de malware`.
+  segunda categoría identifica el área visible en el índice de Chirpy: `Fundamentos`,
+  `Análisis de malware`, `Blue Team Operations` o `Red Team Operations`.
 - `_tabs/`: Categorías, Etiquetas y Archivo, con textos de navegación
   traducidos por el locale español del tema.
 - Laboratorios es una categoría, no una pestaña del menú. Aparecerá en
@@ -116,7 +118,14 @@ dependencias instaladas: `bundle exec ruby tools/test-post-images.rb`.
 
 Las publicaciones de aprendizaje usan la categoría `Learning` y una segunda
 categoría para el área, por ejemplo `categories: [Learning, "Análisis de malware"]`.
-Las etiquetas identifican tecnologías y temas concretos. La categoría `guias`
+Los posts de Linux y redes pertenecen al área `Fundamentos`, donde el layout local
+`_layouts/category.html`, basado en Chirpy 7.6.0, los muestra en ese orden antes
+del resto. Los archivos de Blue Team Operations y Red Team Operations enlazan a
+Fundamentos sin duplicar los artículos ni incluirlos en sus listas. El índice de
+categorías de Chirpy solo descubre áreas que aparecen como segunda categoría en
+al menos un post; conserva esa condición para cada una de las cuatro áreas. Al
+actualizar Chirpy, compara el layout local con el original del tema. Las etiquetas
+identifican tecnologías y temas concretos. La categoría `guias`
 queda disponible para guías que no pertenezcan a un área de aprendizaje.
 Mantienen el front matter común. Los posts de montaje siguen el recorrido desde
 la máquina vacía hasta el entorno comprobado, con encabezados concretos para cada
@@ -132,7 +141,8 @@ experiencias que no estén documentadas.
 Se conserva `/posts/<slug>/`; GitHub Pages normaliza las peticiones
 sin barra final a esas rutas de directorio. Hay alias de las
 antiguas rutas de writeups y de su etiqueta con mayúscula mediante
-`jekyll-redirect-from`. Los alias de reseñas y certificaciones se retiraron
+`jekyll-redirect-from`. La antigua categoría `/categories/redes/` redirige a
+`/categories/fundamentos/`. Los alias de reseñas y certificaciones se retiraron
 junto con sus publicaciones de ejemplo. Los demás tags mantienen
 sus slugs. Los alias son redirecciones HTML del sitio estático, no respuestas
 HTTP 301 del servidor.

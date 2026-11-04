@@ -2,7 +2,7 @@
 title: "Fundamentos de Redes para Ciberseguridad"
 date: 2026-11-04 15:00:00 +0100
 description: "Guía completa de fundamentos de redes: modelos OSI y TCP/IP, direccionamiento IPv4/IPv6, subnetting, VLANs, protocolos esenciales (DNS, DHCP, ARP, TCP/UDP) y análisis defensivo y ofensivo."
-categories: [Learning, "Redes"]
+categories: [Learning, Fundamentos]
 tags: [redes, networking, tcp-ip, osi, ipv4, subnetting, vlans, ciberseguridad]
 toc: true
 mermaid: true

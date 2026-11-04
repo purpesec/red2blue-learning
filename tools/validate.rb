@@ -37,6 +37,8 @@ Dir['_data/*.yml', '.github/workflows/*.yml'].each do |path|
 end
 
 categories = []
+learning_areas = ['Fundamentos', 'Análisis de malware', 'Blue Team Operations', 'Red Team Operations']
+learning_second_categories = []
 posts = Dir['_posts/*.md']
 check(!posts.empty?, 'Debe existir al menos una publicación')
 posts.each do |path|
@@ -45,9 +47,23 @@ posts.each do |path|
   check(data['title'].is_a?(String) && !data['title'].empty?, "Título inválido: #{path}")
   check(data['categories'].is_a?(Array) && !data['categories'].empty?, "Faltan categorías: #{path}")
   categories.concat(data['categories'])
+  next unless data['categories'].include?('Learning')
+
+  check(data['categories'].first == 'Learning', "Learning debe ser la primera categoría: #{path}")
+  areas = data['categories'].drop(1)
+  check(!areas.empty? && (areas - learning_areas).empty? && areas.uniq == areas,
+        "Áreas de Learning incorrectas: #{path}")
+  learning_second_categories << areas.first
 end
-allowed_categories = %w[certificaciones guias laboratorios resenas writeups] + ['Learning', 'Análisis de malware']
+allowed_categories = %w[certificaciones guias laboratorios resenas writeups] + ['Learning'] + learning_areas
 check((categories.uniq - allowed_categories).empty?, 'Categorías incorrectas')
+check(learning_second_categories.uniq.sort == learning_areas.sort,
+      'Cada área de Learning debe aparecer como segunda categoría para el índice de Chirpy')
+%w[2026-11-04-fundamentos-linux 2026-11-04-fundamentos-de-redes].each do |slug|
+  areas = front_matter("_posts/#{slug}.md")['categories']
+  check(areas == ['Learning', 'Fundamentos'],
+        "Los fundamentos deben pertenecer solo al área Fundamentos: #{slug}")
+end
 %w[archives categories tags].each { |tab| front_matter("_tabs/#{tab}.md") }
 
 Dir['legacy/*.html'].each do |path|
