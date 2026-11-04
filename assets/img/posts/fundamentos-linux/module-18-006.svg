@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="290" viewBox="0 0 960 290" role="img" aria-labelledby="title desc">
-<title id="title">Here-document: input to a file</title>
-<desc id="desc">$ cat &lt;&lt; EOF &gt; stream.txt; Example input; EOF; $ cat stream.txt; Example input. The delimiter EOF ends the input.</desc>
+<title id="title">Here-document: entrada a un archivo</title>
+<desc id="desc">$ cat &lt;&lt; EOF &gt; stream.txt; Example input; EOF; $ cat stream.txt; Example input. El delimitador EOF termina la entrada.</desc>
 <rect width="960" height="290" rx="12" fill="#111827"/>
 <rect width="960" height="48" rx="12" fill="#283548"/>
-<text x="24" y="31" font-family="sans-serif" font-size="19" fill="#f8fafc">Here-document: input to a file</text>
+<text x="24" y="31" font-family="sans-serif" font-size="19" fill="#f8fafc">Here-document: entrada a un archivo</text>
 <text x="24" y="80" font-family="monospace" font-size="16" fill="#c9f3dd">$ cat &lt;&lt; EOF &gt; stream.txt</text>
 <text x="24" y="114" font-family="monospace" font-size="16" fill="#c9f3dd">Example input</text>
 <text x="24" y="148" font-family="monospace" font-size="16" fill="#c9f3dd">EOF</text>
 <text x="24" y="182" font-family="monospace" font-size="16" fill="#c9f3dd">$ cat stream.txt</text>
 <text x="24" y="216" font-family="monospace" font-size="16" fill="#c9f3dd">Example input</text>
-<text x="24" y="270" font-family="sans-serif" font-size="14" fill="#a9b8ca">The delimiter EOF ends the input.</text>
+<text x="24" y="270" font-family="sans-serif" font-size="14" fill="#a9b8ca">El delimitador EOF termina la entrada.</text>
 </svg>
