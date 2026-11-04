@@ -1202,3 +1202,9 @@ Para ver los eventos/alarmas de alto nivel entre los niveles 10 y 15 de los even
 
 
 Sobre este tema, se han probado dos escenarios de ataque de muestra y se ha explicado cómo las salidas de los ataques son detectadas y reportadas por Wazuh. En general, también hemos aclarado aún más la estructura de generación de alarmas de Wazuh.
+
+## Fuentes
+
+- [Módulo Wazuh de Hack The Box Academy](https://academy.hackthebox.com/) (camino SOC Analyst), contenido inicialmente en inglés.
+- [Documentación oficial de Wazuh, versión actual](https://documentation.wazuh.com/current/).
+- [Guía de instalación y arranque rápido de Wazuh](https://documentation.wazuh.com/current/quickstart.html).
