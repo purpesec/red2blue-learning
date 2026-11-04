@@ -29,7 +29,7 @@ En entornos reales y auditorías ofensivas profesionales, ejecutar scripts autom
 
 La mayoría de estas herramientas son ampliamente conocidas por las firmas de los fabricantes de seguridad:
 
-![Resultados de escaneo en VirusTotal para lazagne.exe, detectado como malicioso por la mayoría de motores de seguridad](https://academy.hackthebox.com/storage/modules/67/VT_detected2.png)
+![Resultados de escaneo en VirusTotal para lazagne.exe, detectado como malicioso por la mayoría de motores de seguridad](lazagne-virustotal.png)
 _La detección estática y heurística de herramientas comunes como LaZagne o winPEAS resalta la necesidad de dominar la enumeración manual nativa (Living off the Land)._
 
 La enumeración manual con utilidades integradas ayuda a comprender los hallazgos y puede ser adecuada cuando no se permite transferir herramientas. No obstante, también puede generar alertas. La automatización debe ajustarse al alcance acordado; no se debe asumir que modificar una herramienta evita su detección.
@@ -269,7 +269,7 @@ grep -rnwi "DB_PASSWORD" /etc/ 2>/dev/null
 
 El modelo de seguridad de Windows se basa en principios de seguridad (Security Principals), identificadores de seguridad (SID), descriptores de seguridad y tokens de acceso:
 
-![Diagrama del proceso de autorización en Windows. El token del sujeto con User SID, Group SIDs y Privilegios se evalúa contra la DACL y ACEs del objeto para tomar la decisión de acceso.](https://academy.hackthebox.com/storage/modules/67/auth_process.png)
+![Diagrama del proceso de autorización en Windows. El token del sujeto con User SID, Group SIDs y Privilegios se evalúa contra la DACL y ACEs del objeto para tomar la decisión de acceso.](autorizacion-windows.png)
 _Proceso de verificación de autorización en Windows: el token de acceso se contrasta con la DACL del objeto. Imagen incluida en HTB Academy; [fuente original indicada por HTB: Microsoft](https://learn.microsoft.com/en-us/windows/security/identity-protection/access-control/security-principals). Refleja el modelo conceptual de autorización._
 
 #### Información de red e interfaces
@@ -407,22 +407,22 @@ Los privilegios de usuario (`User Rights Assignment`) otorgan derechos específi
 
 Cuando una cuenta posee `SeDebugPrivilege` habilitado en las políticas locales de seguridad:
 
-![Directiva de asignación de derechos de usuario mostrando 'Debug programs' asignado al grupo Administrators](https://academy.hackthebox.com/storage/modules/67/debug.png)
+![Directiva de asignación de derechos de usuario mostrando 'Debug programs' asignado al grupo Administrators](privilegio-depuracion.png)
 _Directiva de asignación de derechos de usuario en Windows para 'Depurar programas'._
 
 Es posible interactuar directamente con procesos críticos como `lsass.exe` para generar volcados de memoria y extraer hashes NTLM o credenciales en texto plano:
 
-![Administrador de tareas de Windows mostrando el proceso lsass.exe seleccionado con la opción 'Crear archivo de volcado' destacada](https://academy.hackthebox.com/storage/modules/67/WPE_taskmgr_lsass.png)
+![Administrador de tareas de Windows mostrando el proceso lsass.exe seleccionado con la opción 'Crear archivo de volcado' destacada](lsass-volcado.png)
 _Generación de un volcado de memoria de LSASS mediante permisos de depuración._
 
 #### Toma de posesión de archivos con `SeTakeOwnershipPrivilege`
 
 El privilegio `SeTakeOwnershipPrivilege` permite que un usuario modifique el propietario de cualquier archivo de configuración crítica o binario de servicio:
 
-![Ventana de configuración avanzada de seguridad para web.config mostrando la opción de cambiar propietario y la lista de permisos](https://academy.hackthebox.com/storage/modules/67/change_owner.png)
+![Ventana de configuración avanzada de seguridad para web.config mostrando la opción de cambiar propietario y la lista de permisos](propietario-web-config.png)
 _Ventana de configuración de seguridad donde se transfiere la propiedad de un archivo protegido._
 
-![Editor de directivas de grupo local mostrando la política 'Tomar posesión de archivos u otros objetos' con advertencia de riesgos de seguridad](https://academy.hackthebox.com/storage/modules/67/setakeowner2.png)
+![Editor de directivas de grupo local mostrando la política 'Tomar posesión de archivos u otros objetos' con advertencia de riesgos de seguridad](directiva-tomar-posesion.png)
 _Política de grupo local configurando el derecho de 'Tomar posesión de archivos u otros objetos'._
 
 #### Usuarios y grupos locales
@@ -448,7 +448,7 @@ Estar presente en ciertos grupos integrados ofrece vectores directos de elevaci�
 
 El control de cuentas de usuario impide que aplicaciones utilicen privilegios administrativos completos a menos que se eleven explícitamente:
 
-![Diálogo de User Account Control solicitando confirmación para permitir que el Editor del Registro realice cambios en el equipo](https://academy.hackthebox.com/storage/modules/67/uac.png)
+![Diálogo de User Account Control solicitando confirmación para permitir que el Editor del Registro realice cambios en el equipo](aviso-uac.png)
 _Solicitud típica de elevación mediante User Account Control (UAC)._
 
 Una cuenta perteneciente a Administrators puede operar con un token filtrado de integridad media. Comprueba el token efectivo antes de considerar que la sesión está elevada; la elevación y cualquier prueba de UAC deben ajustarse a la autorización concedida.
@@ -464,7 +464,7 @@ Windows permite almacenar credenciales para inicios de sesión remotos (RDP, car
 cmdkey /list
 ```
 
-![Ventana de conexión a escritorio remoto mostrando una conexión configurada para el usuario inlanefreight\\bob con credenciales guardadas](https://academy.hackthebox.com/storage/modules/67/cmdkey_rdp.png)
+![Ventana de conexión a escritorio remoto mostrando una conexión configurada para el usuario inlanefreight\\bob con credenciales guardadas](credenciales-rdp.png)
 _Credenciales de dominio almacenadas en el Administrador de Credenciales de Windows para conexiones RDP._
 
 La presencia de entradas no implica que sus contraseñas puedan leerse ni que puedan utilizarse con `runas /savecred`: depende del tipo de credencial y de la configuración. Documenta únicamente lo permitido por el alcance.
@@ -473,8 +473,8 @@ La presencia de entradas no implica que sus contraseñas puedan leerse ni que pu
 
 La aplicación Sticky Notes almacena notas del usuario en una base de datos SQLite local (`StickyNotes.db` o `plum.sqlite`):
 
-![DB Browser for SQLite mostrando el resultado de una consulta SQL sobre la tabla Note, revelando notas que contienen texto y credenciales de vCenter](https://academy.hackthebox.com/storage/modules/67/stickynote.png)
-_Ejemplo de inspección de notas en SQLite del módulo de HTB. Las notas podrían contener información sensible, aunque esta captura no demuestra por sí sola una contraseña._
+![DB Browser for SQLite mostrando el resultado de una consulta SQL sobre la tabla Note, revelando notas que contienen texto y credenciales de vCenter](sticky-notes-sqlite.png)
+_Ejemplo de inspección de notas en SQLite del laboratorio de HTB. La captura contiene credenciales de ejemplo del laboratorio._
 
 Ruta habitual:
 ```text
@@ -559,7 +559,7 @@ La enumeración local no es una lista de verificación desordenada, sino un proc
 
 ## Fuentes y lecturas
 
-Este artículo sintetiza los módulos de HTB Academy conservados en el vault, principalmente [Linux Privilege Escalation](https://academy.hackthebox.com/module/details/51) y [Windows Privilege Escalation](https://academy.hackthebox.com/module/details/67); también utiliza la metodología y el diagrama de [Footprinting](https://academy.hackthebox.com/module/details/112) y las consideraciones de transferencia de herramientas de [File Transfers](https://academy.hackthebox.com/module/details/24). Las capturas de Windows enlazadas en el artículo proceden del módulo de Windows de HTB y dependen de su servidor.
+Este artículo sintetiza los módulos de HTB Academy conservados en el vault, principalmente [Linux Privilege Escalation](https://academy.hackthebox.com/module/details/51) y [Windows Privilege Escalation](https://academy.hackthebox.com/module/details/67); también utiliza la metodología y el diagrama de [Footprinting](https://academy.hackthebox.com/module/details/112) y las consideraciones de transferencia de herramientas de [File Transfers](https://academy.hackthebox.com/module/details/24). Las capturas de Windows proceden de la copia en PDF del módulo de HTB conservada en el vault y se incluyen localmente en el blog.
 
 - [GTFOBins: binarios Unix y funcionalidades relevantes](https://gtfobins.github.io/).
 - [Microsoft: identificadores y principios de seguridad](https://learn.microsoft.com/en-us/windows/security/identity-protection/access-control/security-principals).
