@@ -5,6 +5,7 @@ description: "Guía completa de fundamentos de redes: modelos OSI y TCP/IP, dire
 categories: [Learning, "Redes"]
 tags: [redes, networking, tcp-ip, osi, ipv4, subnetting, vlans, ciberseguridad]
 toc: true
+mermaid: true
 media_subpath: /assets/img/posts/fundamentos-redes/
 ---
 
@@ -188,7 +189,7 @@ La Capa 2 asegura que los dispositivos conectados al mismo segmento físico pued
 
 Cada tarjeta de interfaz de red (**NIC**) dispone de un identificador físico único de **48 bits (6 bytes)**, grabado generalmente de fábrica en la memoria ROM del adaptador. Se representa mediante seis pares de dígitos hexadecimales separados por dos puntos o guiones:
 
-$$\text{00:1A:2B:3C:4D:5F}$$
+`00:1A:2B:3C:4D:5F`
 
 * **OUI (*Organizationally Unique Identifier*):** Los primeros 3 bytes (`00:1A:2B`) identifican al fabricante del chip de red (asignado por el IEEE).
 * **NIC Specific:** Los últimos 3 bytes (`3C:4D:5F`) representan el identificador de serie individual asignado por el fabricante.
@@ -201,7 +202,7 @@ _Figura 7: Obtención de las direcciones MAC físicas en Windows mediante la her
 Las direcciones IP son identificadores lógicos; sin embargo, para que una tarjeta de red envíe una trama Ethernet a otro equipo de su misma subred, necesita conocer obligatoriamente su dirección física **MAC**. Aquí entra en juego **ARP**:
 
 1. **ARP Request (Broadcast):** Cuando el Host A (`192.168.1.10`) quiere enviar datos al Host B (`192.168.1.20`) pero no conoce su MAC, envía una trama a la dirección de difusión global:
-   $$\text{FF:FF:FF:FF:FF:FF}$$
+   `FF:FF:FF:FF:FF:FF`
    Preguntando: *"¿Quién tiene la IP 192.168.1.20? Díganselo a 192.168.1.10"*.
 2. **ARP Reply (Unicast):** Todos los equipos reciben la trama pero solo aquel con la IP solicitada responde directamente al emisor con su MAC real:
    *"Yo tengo esa IP, mi MAC es 00:1A:2B:3C:4D:5F"*.
@@ -248,7 +249,7 @@ La Capa 3 se encarga del direccionamiento lógico universal y del enrutamiento d
 
 Una dirección IPv4 consta de **32 bits**, expresados convencionalmente en formato decimal punteado compuesto por **4 octetos** (valores de 0 a 255 cada uno):
 
-$$\text{192.168.1.100} \Longleftrightarrow \text{11000000.10101000.00000001.01100100}$$
+`192.168.1.100` corresponde a `11000000.10101000.00000001.01100100` en binario.
 
 Toda dirección IP se compone de dos secciones fundamentales:
 1. **Parte de Red (*Network ID*):** Identifica el segmento o subred donde reside el equipo.
@@ -281,22 +282,22 @@ Las clases fijas generaban un desperdicio masivo de direcciones. Por ello se int
 
 La máscara de subred indica matemáticamente cuántos bits pertenecen a la red mediante una operación lógica AND a nivel de bit. En notación CIDR, se indica simplemente con una barra seguida de la cantidad de bits en 1:
 
-* `255.255.255.0` $\rightarrow$ `/24` (24 bits para red, 8 bits para hosts: $2^8 - 2 = 254$ hosts útiles).
-* `255.255.255.128` $\rightarrow$ `/25` (25 bits para red, 7 bits para hosts: $2^7 - 2 = 126$ hosts útiles).
-* `255.255.255.252` $\rightarrow$ `/30` (30 bits para red, 2 bits para hosts: $2^2 - 2 = 2$ hosts útiles, ideal para enlaces punto a punto entre routers).
+* `255.255.255.0` → `/24` (24 bits para red, 8 bits para hosts: 2⁸ − 2 = 254 hosts útiles).
+* `255.255.255.128` → `/25` (25 bits para red, 7 bits para hosts: 2⁷ − 2 = 126 hosts útiles).
+* `255.255.255.252` → `/30` (30 bits para red, 2 bits para hosts: 2² − 2 = 2 hosts útiles, ideal para enlaces punto a punto entre routers).
 
 *Regla de oro:* En cualquier subred, la **primera dirección** es la dirección identificadora de la red y la **última dirección** es la dirección de difusión (*broadcast*). Ninguna de las dos puede asignarse a un host.
 
 ### Direccionamiento IPv6
 
-Dado el agotamiento inevitable de las ~4.294 millones de direcciones IPv4, **IPv6** amplía el espacio de direccionamiento a **128 bits**, permitiendo un número virtualmente ilimitado de direcciones ($2^{128} \approx 3.4 \times 10^{38}$).
+Dado el agotamiento inevitable de las ~4.294 millones de direcciones IPv4, **IPv6** amplía el espacio de direccionamiento a **128 bits**, permitiendo un número virtualmente ilimitado de direcciones (2¹²⁸, aproximadamente 3,4 × 10³⁸).
 
 * Se escribe en 8 grupos de 4 dígitos hexadecimales separados por dos puntos:
-  $$\text{2001:0db8:85a3:0000:0000:8a2e:0370:7334}$$
+  `2001:0db8:85a3:0000:0000:8a2e:0370:7334`
 * **Reglas de abreviación:**
-  1. Se pueden omitir los ceros a la izquierda de cada bloque (`0db8` $\rightarrow$ `db8`).
+  1. Se pueden omitir los ceros a la izquierda de cada bloque (`0db8` → `db8`).
   2. Uno o más bloques consecutivos de ceros pueden sustituirse una única vez por un doble dos puntos (`::`).
-  $$\text{2001:db8:85a3::8a2e:370:7334}$$
+  `2001:db8:85a3::8a2e:370:7334`
 
 #### Tipos de Direcciones en IPv6
 * **Global Unicast:** Direcciones públicas enrutables en Internet (equivalente a IP pública IPv4, típicamente arrancan con `2000::/3`).
@@ -496,7 +497,7 @@ sequenceDiagram
 2. **Determinación de Ruta y Búsqueda ARP:** El sistema compara la IP destino con su propia dirección y máscara de subred. Al determinar que es una IP fuera del segmento local, prepara el envío hacia el *Default Gateway*. Si no tiene su MAC en caché, emite una petición **ARP Request** y almacena la MAC del router.
 3. **Encapsulación y Envío:** Los datos descienden por la pila encapsulándose en un segmento TCP (puerto destino 443, puerto origen dinámico), un paquete IP (IP destino remota, IP origen local) y una trama Ethernet (MAC destino del Gateway, MAC origen de la NIC local).
 4. **Traducción NAT y Enrutamiento:** El router recibe la trama, comprueba el checksum, desencapsula hasta Capa 3, reemplaza la IP origen privada por su IP pública (NAT), actualiza el TTL del paquete IP y lo reenvía a través de la interfaz WAN hacia el ISP.
-5. **Apretón de Manos TCP:** Se establece el *Three-Way Handshake* con el servidor web remoto (SYN $\rightarrow$ SYN-ACK $\rightarrow$ ACK).
+5. **Apretón de Manos TCP:** Se establece el *Three-Way Handshake* con el servidor web remoto (SYN → SYN-ACK → ACK).
 6. **Negociación Criptográfica TLS:** Se verifica el certificado digital del servidor, se autentica la identidad del sitio y se negocian claves de sesión simétricas para cifrar la comunicación mediante HTTPS.
 7. **Petición y Respuesta HTTP:** El cliente envía la solicitud `GET / HTTP/1.1`. El servidor web procesa la consulta y responde con el código `200 OK` junto con los datos de la página web.
 
