@@ -1205,6 +1205,6 @@ Sobre este tema, se han probado dos escenarios de ataque de muestra y se ha expl
 
 ## Fuentes
 
-- [Módulo Wazuh de Hack The Box Academy](https://academy.hackthebox.com/) (camino SOC Analyst), contenido inicialmente en inglés.
 - [Documentación oficial de Wazuh, versión actual](https://documentation.wazuh.com/current/).
 - [Guía de instalación y arranque rápido de Wazuh](https://documentation.wazuh.com/current/quickstart.html).
+- [Sitio oficial del proyecto Wazuh](https://wazuh.com/).
