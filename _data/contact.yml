@@ -13,3 +13,7 @@
 - type: discord
   icon: "fab fa-discord"
   url: https://discord.gg/XskbCQU8qD
+
+- type: email
+  icon: "fas fa-envelope"
+  noblank: true
