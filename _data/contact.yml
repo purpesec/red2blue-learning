@@ -1,9 +1,6 @@
 - type: github
   icon: "fab fa-github"
 
-- type: linkedin
-  icon: "fab fa-linkedin"
-  url: https://www.linkedin.com/in/anthony-gonzalo-quispe-cordova-a39274196/
 
 - type: instagram
   icon: "fab fa-instagram"
