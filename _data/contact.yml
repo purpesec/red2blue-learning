@@ -1,11 +1,6 @@
 - type: github
   icon: "fab fa-github"
 
-
-- type: instagram
-  icon: "fab fa-instagram"
-  url: https://www.instagram.com/anth269c/
-
 - type: youtube
   icon: "fab fa-youtube"
   url: https://www.youtube.com/@purpesec
@@ -14,6 +9,6 @@
   icon: "fab fa-discord"
   url: https://discord.gg/XskbCQU8qD
 
-- type: email
-  icon: "fas fa-envelope"
-  noblank: true
+- type: instagram
+  icon: "fab fa-instagram"
+  url: https://www.instagram.com/anth269c/
