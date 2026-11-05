@@ -1,6 +1,6 @@
 ---
 title: "Fawn HTB: Writeup"
-date: 2026-11-05 17:30:00 -0500
+date: 2026-11-05 17:00:00 -0500
 description: "Writeup de Fawn de Hack The Box Starting Point en español: conexión VPN, reconocimiento y acceso anónimo a FTP para leer la flag."
 categories: [writeups]
 tags: [htb, starting-point, ftp, nmap, principiante, linux]
