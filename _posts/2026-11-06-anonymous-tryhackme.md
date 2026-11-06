@@ -1,6 +1,6 @@
 ---
 title: "Anonymous | TryHackMe"
-date: 2026-11-06 17:00:00 -0500
+date: 2026-11-06 13:30:00 -0500
 description: "Writeup de Anonymous de TryHackMe en español: enumeración de FTP y SMB, acceso anónimo, reverse shell mediante un script de limpieza programado y escalada de privilegios con el binario env con SUID."
 categories: [writeups]
 tags: [thm, ftp, smb, suid, reverse-shell, principiante, linux]
