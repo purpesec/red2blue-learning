@@ -1,5 +1,5 @@
 ---
-title: "Fawn HTB: Writeup"
+title: "Fawn | Hack The Box"
 date: 2026-11-05 17:00:00 -0500
 description: "Writeup de Fawn de Hack The Box Starting Point en español: conexión VPN, reconocimiento y acceso anónimo a FTP para leer la flag."
 categories: [writeups]

@@ -1,5 +1,5 @@
 ---
-title: "Meow HTB: Writeup"
+title: "Meow | Hack The Box"
 date: 2026-11-01 16:30:00 -0500
 description: "Resuelve Meow de Hack The Box Starting Point paso a paso en español. Aprende a enumerar con Nmap, conectar por Telnet y entender el acceso como root sin contraseña."
 categories: [writeups]
