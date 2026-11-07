@@ -15,13 +15,10 @@ Trabajamos únicamente sobre la instancia que proporciona Web Security Academy. 
 
 | Dato | Valor |
 | --- | --- |
-| Laboratorio | Unprotected admin functionality |
+| Laboratorio | [Unprotected admin functionality](https://portswigger.net/web-security/access-control/lab-unprotected-admin-functionality) |
 | Plataforma | PortSwigger, Web Security Academy |
 | Área | Access control |
 | Dificultad | Apprentice |
-| Objetivo | Eliminar al usuario `carlos` |
-| Punto de entrada | Ruta administrativa publicada en `robots.txt` |
-| Herramientas necesarias | Navegador web |
 
 Las capturas son de [siunam](https://siunam321.github.io/ctf/portswigger-labs/Access-Control/ac-1/), con crédito junto a cada imagen; no corresponden a una sesión propia. El subdominio que aparece en ellas pertenece a esa instancia y debes sustituirlo por el de tu laboratorio.
 
