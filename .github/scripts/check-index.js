@@ -6,6 +6,7 @@ const path = require("path");
 
 const POSTS_BASE_URL = "https://purpesec.github.io/blog/posts";
 const DEFAULT_SOURCE = "https://purpesec.github.io/blog/assets/js/data/search.json";
+const FETCH_TIMEOUT_MS = 15000;
 
 const CATEGORY_TO_DIR = {
   fundamentos: "fundamentos",
@@ -56,9 +57,9 @@ function parseFrontMatter(text) {
       .map((item) => item.trim().replace(/^["']|["']$/g, ""))
       .filter(Boolean);
   } else {
-    const start = block.match(/^categories:\s*$/m);
+    const start = block.match(/^categories:\s*(?:\r?\n|$)/m);
     if (start) {
-      const rest = block.slice(block.indexOf(start[0]) + start[0].length);
+      const rest = block.slice(start.index + start[0].length);
       const items = [];
       for (const line of rest.split(/\r?\n/)) {
         const item = line.match(/^\s*-\s*(.+?)\s*$/);
@@ -106,14 +107,69 @@ function readIndex(file) {
   return fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null;
 }
 
+function extractBlogPostLinks(content) {
+  const links = [];
+  const markdownPattern = /\[([^\]]+)\]\((https:\/\/purpesec\.github\.io\/blog\/posts\/([^/)\s?#]+)\/?[^)\s]*)\)/g;
+  const coveredRanges = [];
+
+  for (const match of content.matchAll(markdownPattern)) {
+    const start = match.index;
+    const end = start + match[0].length;
+    coveredRanges.push([start, end]);
+    links.push({
+      slug: decodeURIComponent(match[3]),
+      label: match[1].trim(),
+    });
+  }
+
+  const barePattern = /https:\/\/purpesec\.github\.io\/blog\/posts\/([^/)\s>\].,;?#]+)\/?/g;
+  for (const match of content.matchAll(barePattern)) {
+    const pos = match.index;
+    const insideMarkdown = coveredRanges.some(([start, end]) => pos >= start && pos < end);
+    if (insideMarkdown) continue;
+    links.push({
+      slug: decodeURIComponent(match[1]),
+      label: null,
+    });
+  }
+
+  return links;
+}
+
+function extractBrokenRelativeLinks(file, content) {
+  const broken = [];
+  const dir = path.dirname(file);
+  const linkPattern = /!?\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g;
+
+  for (const match of content.matchAll(linkPattern)) {
+    const rawTarget = match[1].replace(/^<|>$/g, "");
+    if (/^(https?:|mailto:|#)/i.test(rawTarget)) continue;
+
+    const cleanTarget = decodeURIComponent(rawTarget.split(/[?#]/)[0]);
+    if (!cleanTarget) continue;
+
+    const resolved = path.resolve(dir, cleanTarget);
+    if (!fs.existsSync(resolved)) {
+      broken.push({ where: file, target: rawTarget });
+    }
+  }
+
+  return broken;
+}
+
 async function loadPosts(source) {
   if (/^https?:\/\//.test(source)) {
-    const response = await fetch(source);
+    const response = await fetch(source, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
     if (!response.ok) {
       throw new Error(`No se pudo leer el índice del blog (${response.status}): ${source}`);
     }
 
-    return (await response.json())
+    const data = await response.json();
+    if (!Array.isArray(data) || data.length === 0) {
+      throw new Error(`El índice del blog no contiene entradas válidas: ${source}`);
+    }
+
+    return data
       .map((entry) => ({
         slug: slugFromUrl(entry.url),
         title: entry.title || entry.url,
@@ -143,7 +199,16 @@ async function loadPosts(source) {
 async function main() {
   const source = process.argv[2] || DEFAULT_SOURCE;
   const posts = await loadPosts(source);
-  const knownSlugs = new Set(posts.map((post) => post.slug));
+  const postsBySlug = new Map(posts.map((post) => [post.slug, post]));
+
+  const indexData = new Map();
+  for (const file of INDEX_FILES) {
+    const content = readIndex(file);
+    indexData.set(file, {
+      content,
+      links: content === null ? [] : extractBlogPostLinks(content),
+    });
+  }
 
   const missing = [];
   const unknown = [];
@@ -156,10 +221,10 @@ async function main() {
     if (dir) files.push(`${dir}/README.md`);
 
     for (const file of files) {
-      const content = readIndex(file);
-      if (content === null) {
+      const entry = indexData.get(file);
+      if (!entry || entry.content === null) {
         missing.push({ ...post, where: file, reason: "no existe el README" });
-      } else if (!content.includes(post.slug)) {
+      } else if (!entry.links.some((link) => link.slug === post.slug)) {
         missing.push({ ...post, where: file, reason: "el tema no está listado" });
       }
     }
@@ -168,15 +233,39 @@ async function main() {
   }
 
   const stale = [];
-  for (const file of INDEX_FILES) {
-    const content = readIndex(file);
-    if (content === null) continue;
+  const duplicates = [];
+  const titleMismatches = [];
+  const brokenLinks = [];
 
-    for (const match of content.matchAll(/https:\/\/purpesec\.github\.io\/blog\/posts\/([^/)\s]+)\/?/g)) {
-      if (!knownSlugs.has(match[1])) {
-        stale.push({ where: file, slug: match[1] });
+  for (const file of INDEX_FILES) {
+    const entry = indexData.get(file);
+    if (!entry || entry.content === null) continue;
+
+    const seen = new Set();
+    for (const link of entry.links) {
+      if (seen.has(link.slug)) {
+        duplicates.push({ where: file, slug: link.slug });
+        continue;
+      }
+      seen.add(link.slug);
+
+      const post = postsBySlug.get(link.slug);
+      if (!post) {
+        stale.push({ where: file, slug: link.slug });
+        continue;
+      }
+
+      if (file === "README.md" && link.label && link.label !== post.title) {
+        titleMismatches.push({
+          where: file,
+          slug: link.slug,
+          found: link.label,
+          expected: post.title,
+        });
       }
     }
+
+    brokenLinks.push(...extractBrokenRelativeLinks(file, entry.content));
   }
 
   console.log(`Posts revisados: ${posts.length}`);
@@ -205,13 +294,40 @@ async function main() {
     }
   }
 
-  const problems = missing.length + unknown.length + stale.length;
+  if (duplicates.length) {
+    console.log(`\nENLACES DUPLICADOS (${duplicates.length}):`);
+    for (const item of duplicates) {
+      console.log(`  - ${item.where} -> ${POSTS_BASE_URL}/${item.slug}/`);
+    }
+  }
+
+  if (titleMismatches.length) {
+    console.log(`\nTÍTULOS DESACTUALIZADOS (${titleMismatches.length}):`);
+    for (const item of titleMismatches) {
+      console.log(`  - ${item.where} (${item.slug}): "${item.found}" != "${item.expected}"`);
+    }
+  }
+
+  if (brokenLinks.length) {
+    console.log(`\nENLACES INTERNOS ROTOS (${brokenLinks.length}):`);
+    for (const item of brokenLinks) {
+      console.log(`  - ${item.where} -> ${item.target}`);
+    }
+  }
+
+  const problems =
+    missing.length +
+    unknown.length +
+    stale.length +
+    duplicates.length +
+    titleMismatches.length +
+    brokenLinks.length;
   if (problems) {
     console.log(`\nResultado: ${problems} problema(s).`);
     process.exit(1);
   }
 
-  console.log("\nResultado: todos los posts del blog están listados en su índice.");
+  console.log("\nResultado: todos los posts del blog e índices internos son consistentes.");
 }
 
 main().catch((error) => {

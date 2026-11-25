@@ -1,7 +1,17 @@
 * text=auto
 
 *.c text eol=lf
+*.js text eol=lf
 *.md text eol=lf
 *.php text eol=lf
 *.sh text eol=lf
 *.sql text eol=lf
+*.svg text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+
+*.bin binary
+*.dll binary
+*.elf binary
+*.exe binary
+*.zip binary

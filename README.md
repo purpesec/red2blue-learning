@@ -1,6 +1,5 @@
 ![Portada ilustrada: dos misiles rojos y azules enfrentados sobre un fondo oscuro](assets/banner.svg)
 
-
 # Red2Blue Learning
 
 Catálogo de temas de ciberseguridad en español: cada entrada enlaza a su artículo
@@ -8,7 +7,7 @@ en el blog.
 
 Blog: <https://purpesec.github.io/blog/>
 
-## About
+## Acerca de
 
 Red2Blue Learning reúne las publicaciones del blog sobre ciberseguridad en
 español y las ordena como una ruta de aprendizaje: primero redes y Linux, después
@@ -16,7 +15,7 @@ seguridad ofensiva, operaciones defensivas o análisis de malware, y finalmente
 writeups que aplican esos conceptos a máquinas de práctica.
 
 El repositorio funciona como índice. El contenido completo de cada tema vive en
-el blog y los laboratorios se añaden en `labs/` dentro de su área. 
+el blog y los laboratorios o artefactos propios se centralizan en [`labs/`](./labs/).
 
 ## Tabla de contenido
 
@@ -34,8 +33,8 @@ el blog y los laboratorios se añaden en `labs/` dentro de su área.
 - [Writeups](./writeups/)
   - [Meow | Hack The Box](https://purpesec.github.io/blog/posts/meow-hackthebox/)
   - [Fawn | Hack The Box](https://purpesec.github.io/blog/posts/fawn-hackthebox/)
-  - [Unprotected admin functionality | PortSwigger](https://purpesec.github.io/blog/posts/unprotected-admin-functionality-portswigger/)
   - [Anonymous | TryHackMe](https://purpesec.github.io/blog/posts/anonymous-tryhackme/)
+  - [Unprotected admin functionality | PortSwigger](https://purpesec.github.io/blog/posts/unprotected-admin-functionality-portswigger/)
 - [Labs](./labs/)
 
 ## Licencia

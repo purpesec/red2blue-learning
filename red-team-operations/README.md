@@ -4,9 +4,8 @@ Esta sección aborda el reconocimiento, la enumeración, la explotación control
 
 ## Temas y labs
 
-
 | Tema | Labs |
 | --- | --- |
-| 1. [Enumeración local para escalada de privilegios en Linux y Windows](https://purpesec.github.io/blog/posts/enumeracion-local-escalada-privilegios/) | [Anonymous](https://purpesec.github.io/blog/posts/anonymous-tryhackme/) |
+| 1. [Enumeración local para escalada de privilegios en Linux y Windows](https://purpesec.github.io/blog/posts/enumeracion-local-escalada-privilegios/) | [TryHackMe: Anonymous](https://tryhackme.com/room/anonymous) · [Writeup](https://purpesec.github.io/blog/posts/anonymous-tryhackme/) |
 
 [Volver al catálogo](../README.md)

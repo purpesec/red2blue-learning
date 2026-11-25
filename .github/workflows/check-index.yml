@@ -8,7 +8,16 @@ on:
     types: [blog-published]
   push:
     paths:
+      - "README.md"
       - "**/README.md"
+      - "labs/**"
+      - ".github/scripts/**"
+      - ".github/workflows/check-index.yml"
+  pull_request:
+    paths:
+      - "README.md"
+      - "**/README.md"
+      - "labs/**"
       - ".github/scripts/**"
       - ".github/workflows/check-index.yml"
 
@@ -25,7 +34,7 @@ jobs:
       - name: Configurar Node
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
       # El blog publica su índice de entradas de forma pública, así que la
       # comprobación no necesita tokens ni clonar el repositorio privado.
