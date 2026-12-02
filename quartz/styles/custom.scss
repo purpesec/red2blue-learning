@@ -1,0 +1,229 @@
+@use "./base.scss";
+
+/* ==========================================================================
+   TINTA & COBRE MATE — AJUSTE EXACTO A LA VISTA PREVIA MINIMALISTA
+   ========================================================================== */
+
+// 1. Quitar los rectángulos de fondo detrás de enlaces internos (a.internal)
+a.internal {
+  background-color: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+// Conservar píldoras suaves únicamente en las etiquetas (tags)
+a.internal.tag-link {
+  background-color: var(--highlight) !important;
+  color: var(--secondary) !important;
+  padding: 0.15rem 0.55rem !important;
+  border-radius: 99px !important;
+  font-family: var(--codeFont);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-decoration: none !important;
+}
+
+// Enlaces dentro de artículos: cobre limpio con subrayado fino y discreto
+article a.internal:not(.tag-link),
+article a.external {
+  color: var(--secondary);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--secondary) 42%, transparent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+article a.internal:not(.tag-link):hover,
+article a.external:hover {
+  color: var(--tertiary);
+  text-decoration-color: var(--tertiary);
+}
+
+// Encabezados con enlace: mantener tinta principal (blanco en oscuro / grafito en claro)
+article h1 a,
+article h2 a,
+article h3 a,
+article h4 a {
+  color: var(--dark) !important;
+  text-decoration: none !important;
+}
+
+article h1 a:hover,
+article h2 a:hover,
+article h3 a:hover {
+  color: var(--secondary) !important;
+}
+
+// 2. Título del sitio y carpetas del Explorador en tinta principal (no cobre)
+.page-title,
+.page-title a {
+  color: var(--dark) !important;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.folder-container div > a,
+.folder-container div > button span {
+  color: var(--dark) !important;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.folder-container div > a:hover,
+.folder-container div > button:hover span {
+  color: var(--secondary) !important;
+}
+
+.folder-icon {
+  color: var(--gray) !important;
+}
+
+// Solo la página activa en el Explorador se resalta en cobre
+.explorer-content ul li > a {
+  color: var(--darkgray);
+  opacity: 0.8;
+  font-size: 0.86rem;
+}
+
+.explorer-content ul li > a:hover {
+  color: var(--dark);
+  opacity: 1;
+}
+
+.explorer-content ul li > a.active {
+  color: var(--secondary) !important;
+  opacity: 1 !important;
+  font-weight: 600;
+}
+
+// 3. Cabeceras compactas y limpias en los paneles laterales
+.explorer button.desktop-explorer h2,
+.explorer button.mobile-explorer h2,
+.graph > h3,
+.toc > button h3,
+.backlinks > h3 {
+  font-size: 0.72rem !important;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dark);
+}
+
+// 4. Tabla de contenidos derecha: inactivos en gris suave, activo en cobre
+.toc-content ul li a {
+  color: var(--gray);
+  opacity: 0.85;
+  font-size: 0.84rem;
+}
+
+.toc-content ul li a:hover {
+  color: var(--dark);
+  opacity: 1;
+}
+
+.toc-content ul li a.in-view {
+  color: var(--secondary) !important;
+  opacity: 1 !important;
+  font-weight: 600;
+}
+
+// 5. Enlaces entrantes (Backlinks) limpios
+.backlinks ul li a {
+  color: var(--secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--secondary) 38%, transparent);
+  text-underline-offset: 3px;
+}
+
+.backlinks ul li a:hover {
+  color: var(--tertiary);
+}
+
+// 6. Buscador y metadatos suaves
+.search > .search-button {
+  background: var(--lightgray);
+  border: 1px solid transparent;
+  border-radius: 5px;
+}
+
+.search > .search-button:hover {
+  border-color: var(--gray);
+}
+
+.breadcrumb-container {
+  color: var(--gray);
+  font-size: 0.82rem;
+
+  a {
+    color: var(--gray);
+    font-weight: 400;
+
+    &:hover {
+      color: var(--secondary);
+    }
+  }
+}
+
+.content-meta {
+  color: var(--gray);
+  font-size: 0.84rem;
+}
+
+// 7. Tipografía, callouts y bloques de código
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+}
+
+pre {
+  border: 1px solid var(--lightgray);
+  border-radius: 5px;
+}
+
+code {
+  font-variant-numeric: tabular-nums;
+}
+
+.callout {
+  --color: var(--secondary);
+  --border: var(--lightgray);
+  --bg: var(--highlight);
+  border: 1px solid var(--lightgray);
+  border-left: 3px solid var(--secondary);
+  border-radius: 5px;
+}
+
+.callout[data-callout="caution"],
+.callout[data-callout="danger"] {
+  --color: #c86464;
+  border-left-color: #c86464;
+}
+
+article img {
+  border: 1px solid var(--lightgray);
+  border-radius: 5px;
+}
+
+.table-container table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.table-container th {
+  font-family: var(--codeFont);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--highlight);
+}
+
+.graph > .graph-outer {
+  border: 1px solid var(--lightgray);
+  border-radius: 5px;
+}

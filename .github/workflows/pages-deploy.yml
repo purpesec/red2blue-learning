@@ -1,4 +1,4 @@
-name: Publicar Jekyll y Chirpy en GitHub Pages
+name: Publicar Quartz en GitHub Pages
 
 on:
   push:
@@ -19,38 +19,32 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/configure-pages@v6
-      - uses: ruby/setup-ruby@v1
+      - uses: actions/setup-node@v4
         with:
-          ruby-version: '3.4'
-          bundler-cache: true
-      - name: Validar estructura
-        run: ruby tools/validate.rb
-      - name: Probar optimización de imágenes
-        run: bundle exec ruby tools/test-post-images.rb
-      # Nest the output so html-proofer resolves /blog/ links locally.
-      - name: Compilar
-        run: bundle exec jekyll build --baseurl /blog --destination _site/blog --trace
-        env:
-          JEKYLL_ENV: production
-      - name: Comprobar Learning generado
-        run: bundle exec ruby tools/test-learning.rb _site/blog
-      - name: Comprobar enlaces internos
-        run: bundle exec htmlproofer _site --disable-external
-      - uses: actions/upload-pages-artifact@v5
+          node-version: 22
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Compilar Quartz
+        run: npx quartz build
+      - name: Exportar Markdown público e índice de compatibilidad
+        run: node scripts/postbuild.mjs
+      - name: Subir artefacto de Pages
+        uses: actions/upload-pages-artifact@v3
         with:
-          path: _site/blog
+          path: public
+
   deploy:
     needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Desplegar
+      - name: Desplegar en GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4

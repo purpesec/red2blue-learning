@@ -1,42 +1,10 @@
-# Bundler cache
-.bundle
-vendor
-
-# Environment and logs
-.env
-.env.*
-!.env.example
-*-debug.log*
-
-# Jekyll cache
-.jekyll-cache
-.jekyll-metadata
-_site
-
-# RubyGems
-*.gem
-
-# NPM dependencies
-node_modules
-package-lock.json
-
-# IDE configurations
-.idea
-.vscode/*
-!.vscode/settings.json
-!.vscode/extensions.json
-!.vscode/tasks.json
-
-# Misc
-_sass/vendors
-assets/js/dist
-
-# Hidden system files
-*~
 .DS_Store
-Thumbs.db
-
-# Local migration/build artifacts
-.chirpy-starter-tmp/
-.astro/
-dist/
+node_modules
+public
+prof
+tsconfig.tsbuildinfo
+.obsidian
+.quartz-cache
+private/
+.replit
+replit.nix
