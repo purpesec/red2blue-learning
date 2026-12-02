@@ -1,10 +1,10 @@
 ---
-title: "Red2Blue Learning"
+title: "Purpe"
 ---
 
-Guías técnicas y writeups de ciberseguridad en español, ordenados como una ruta de aprendizaje.
+Writeups, guías técnicas y apuntes de ciberseguridad en español.
 
-## Ruta de aprendizaje
+## Ruta Red2Blue Learning
 
 ### 01 · [[01-Fundamentos/index|Fundamentos]]
 - [[01-Fundamentos/fundamentos-de-redes|Fundamentos de Redes para Ciberseguridad]]

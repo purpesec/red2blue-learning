@@ -21,7 +21,7 @@ export default (() => {
     const publicRawUrl = `https://${cleanBase}/raw/${encodedPath}`
     const title = fileData.frontmatter?.title ?? "este artículo"
 
-    const aiPrompt = `Lee el artículo "${title}" de Red2Blue Learning en ${publicRawUrl} y ayúdame a estudiarlo, resumirlo o resolver dudas sobre su contenido.`
+    const aiPrompt = `Lee el artículo "${title}" del blog de Purpe en ${publicRawUrl} y ayúdame a estudiarlo, resumirlo o resolver dudas sobre su contenido.`
     const chatgptUrl = `https://chatgpt.com/?hints=search&q=${encodeURIComponent(aiPrompt)}`
     const claudeUrl = `https://claude.ai/new?q=${encodeURIComponent(aiPrompt)}`
 

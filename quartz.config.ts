@@ -7,7 +7,7 @@ import * as Plugin from "./quartz/plugins"
  */
 const config: QuartzConfig = {
   configuration: {
-    pageTitle: "Red2Blue Learning",
+    pageTitle: "Purpe",
     pageTitleSuffix: " · Purpe",
     enableSPA: true,
     enablePopovers: true,
