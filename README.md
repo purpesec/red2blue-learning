@@ -2,7 +2,7 @@
 
 # Red2Blue Learning
 
-En [Red2Blue Learning](https://purpesec.github.io/red2blue-learning/) escribo sobre lo que voy aprendiendo y las cosas que pruebo por mi cuenta. Aquí te dejo los enlaces a mis publicaciones, organizados por tema.
+En este repositorio organizo los materiales de [Red2Blue Learning](https://purpesec.github.io/red2blue-learning/) en una ruta de aprendizaje. Cada sección reúne guías o ejercicios prácticos para que puedas empezar por los fundamentos, profundizar en el tema que te interese y aplicar lo aprendido.
 
 ## [Ciberseguridad](https://purpesec.github.io/red2blue-learning/Ciberseguridad/)
 
