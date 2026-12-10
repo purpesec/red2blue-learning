@@ -2,7 +2,7 @@
 
 # Red2Blue Learning
 
-Este repositorio reúne las guías y los laboratorios del [blog Red2Blue Learning](https://purpesec.github.io/red2blue-learning/), en español.
+En [Red2Blue Learning](https://purpesec.github.io/red2blue-learning/) escribo sobre lo que voy aprendiendo y las cosas que pruebo por mi cuenta. Aquí te dejo los enlaces a mis publicaciones, organizados por tema.
 
 ## [Ciberseguridad](https://purpesec.github.io/red2blue-learning/Ciberseguridad/)
 
