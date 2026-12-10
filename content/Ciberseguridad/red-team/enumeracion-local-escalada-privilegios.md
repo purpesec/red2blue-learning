@@ -567,6 +567,6 @@ Este artículo sintetiza los módulos de HTB Academy conservados en el vault, pr
 
 ## Temas relacionados en Red2Blue
 
-- [[01-Fundamentos/fundamentos-linux|Fundamentos de Linux]]
-- [[05-Writeups/anonymous-tryhackme|Anonymous | TryHackMe]]
-- [[06-Laboratorios/index|Laboratorios]]
+- [[Ciberseguridad/fundamentos/fundamentos-linux|Fundamentos de Linux]]
+- [[Ciberseguridad/writeups/anonymous-tryhackme|Anonymous | TryHackMe]]
+- [[Ciberseguridad/laboratorios/index|Laboratorios]]

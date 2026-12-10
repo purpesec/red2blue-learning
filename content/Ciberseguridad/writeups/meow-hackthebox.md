@@ -214,6 +214,6 @@ De este recorrido podemos llevarnos varias distinciones para otros laboratorios:
 
 ## Temas relacionados en Red2Blue
 
-- [[01-Fundamentos/fundamentos-de-redes|Fundamentos de Redes para Ciberseguridad]]
-- [[05-Writeups/fawn-hackthebox|Fawn | Hack The Box]]
-- [[06-Laboratorios/index|Laboratorios]]
+- [[Ciberseguridad/fundamentos/fundamentos-de-redes|Fundamentos de Redes para Ciberseguridad]]
+- [[Ciberseguridad/writeups/fawn-hackthebox|Fawn | Hack The Box]]
+- [[Ciberseguridad/laboratorios/index|Laboratorios]]

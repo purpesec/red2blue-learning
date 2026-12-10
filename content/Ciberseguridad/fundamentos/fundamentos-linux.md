@@ -1699,8 +1699,8 @@ Los atajos de teclado mejoran significativamente la productividad en la línea d
 
 ## Temas relacionados en Red2Blue
 
-- [[01-Fundamentos/fundamentos-de-redes|Fundamentos de Redes para Ciberseguridad]]
-- [[02-Red-Team-Operations/enumeracion-local-escalada-privilegios|Enumeración local para escalada de privilegios en Linux y Windows]]
-- [[03-Blue-Team-Operations/introduccion-wazuh|Introducción a Wazuh]]
-- [[05-Writeups/anonymous-tryhackme|Anonymous | TryHackMe]]
-- [[06-Laboratorios/index|Laboratorios]]
+- [[Ciberseguridad/fundamentos/fundamentos-de-redes|Fundamentos de Redes para Ciberseguridad]]
+- [[Ciberseguridad/red-team/enumeracion-local-escalada-privilegios|Enumeración local para escalada de privilegios en Linux y Windows]]
+- [[Ciberseguridad/blue-team/introduccion-wazuh|Introducción a Wazuh]]
+- [[Ciberseguridad/writeups/anonymous-tryhackme|Anonymous | TryHackMe]]
+- [[Ciberseguridad/laboratorios/index|Laboratorios]]

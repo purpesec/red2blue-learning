@@ -159,5 +159,5 @@ La evidencia de este laboratorio permite demostrar el borrado no autorizado de u
 
 ## Temas relacionados en Red2Blue
 
-- [[01-Fundamentos/fundamentos-de-redes|Fundamentos de Redes para Ciberseguridad]]
-- [[06-Laboratorios/index|Laboratorios]]
+- [[Ciberseguridad/fundamentos/fundamentos-de-redes|Fundamentos de Redes para Ciberseguridad]]
+- [[Ciberseguridad/laboratorios/index|Laboratorios]]

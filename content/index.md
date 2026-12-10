@@ -4,31 +4,31 @@ title: "Purpe"
 
 Writeups, guías técnicas y apuntes de ciberseguridad en español.
 
-## Ruta Red2Blue Learning
+## [[Ciberseguridad/index|Ciberseguridad]]
 
-### 01 · [[01-Fundamentos/index|Fundamentos]]
-- [[01-Fundamentos/fundamentos-de-redes|Fundamentos de Redes para Ciberseguridad]]
-- [[01-Fundamentos/fundamentos-linux|Fundamentos de Linux]]
+### [[Ciberseguridad/fundamentos/index|Fundamentos]]
+- [[Ciberseguridad/fundamentos/fundamentos-de-redes|Fundamentos de Redes para Ciberseguridad]]
+- [[Ciberseguridad/fundamentos/fundamentos-linux|Fundamentos de Linux]]
 
-### 02 · [[02-Red-Team-Operations/index|Red Team Operations]]
-- [[02-Red-Team-Operations/enumeracion-local-escalada-privilegios|Enumeración local para escalada de privilegios en Linux y Windows]]
+### [[Ciberseguridad/red-team/index|Red Team]]
+- [[Ciberseguridad/red-team/enumeracion-local-escalada-privilegios|Enumeración local para escalada de privilegios en Linux y Windows]]
 
-### 03 · [[03-Blue-Team-Operations/index|Blue Team Operations]]
-- [[03-Blue-Team-Operations/introduccion-wazuh|Introducción a Wazuh]]
+### [[Ciberseguridad/blue-team/index|Blue Team]]
+- [[Ciberseguridad/blue-team/introduccion-wazuh|Introducción a Wazuh]]
 
-### 04 · [[04-Analisis-de-Malware/index|Análisis de malware]]
-- [[04-Analisis-de-Malware/fundamentos-analisis-malware|Fundamentos del análisis de malware]]
-- [[04-Analisis-de-Malware/instalar-flare-vm-laboratorio-malware|Montar un laboratorio de análisis de malware con FLARE-VM]]
-- [[04-Analisis-de-Malware/windows-internals-analisis-malware|Windows Internals para análisis de malware]]
+### [[Ciberseguridad/malware/index|Análisis de malware]]
+- [[Ciberseguridad/malware/fundamentos-analisis-malware|Fundamentos del análisis de malware]]
+- [[Ciberseguridad/malware/instalar-flare-vm-laboratorio-malware|Montar un laboratorio de análisis de malware con FLARE-VM]]
+- [[Ciberseguridad/malware/windows-internals-analisis-malware|Windows Internals para análisis de malware]]
 
-### 05 · [[05-Writeups/index|Writeups]]
-- [[05-Writeups/meow-hackthebox|Meow | Hack The Box]]
-- [[05-Writeups/fawn-hackthebox|Fawn | Hack The Box]]
-- [[05-Writeups/unprotected-admin-functionality-portswigger|Unprotected admin functionality | PortSwigger]]
-- [[05-Writeups/anonymous-tryhackme|Anonymous | TryHackMe]]
+### [[Ciberseguridad/writeups/index|Writeups]]
+- [[Ciberseguridad/writeups/meow-hackthebox|Meow | Hack The Box]]
+- [[Ciberseguridad/writeups/fawn-hackthebox|Fawn | Hack The Box]]
+- [[Ciberseguridad/writeups/unprotected-admin-functionality-portswigger|Unprotected admin functionality | PortSwigger]]
+- [[Ciberseguridad/writeups/anonymous-tryhackme|Anonymous | TryHackMe]]
 
-### 06 · [[06-Laboratorios/index|Laboratorios]]
-- [[06-Laboratorios/index|Salas vinculadas y binario de práctica demo_x86.exe]]
+### [[Ciberseguridad/laboratorios/index|Laboratorios]]
+- [[Ciberseguridad/laboratorios/index|Salas vinculadas y binario de práctica demo_x86.exe]]
 
 ---
 

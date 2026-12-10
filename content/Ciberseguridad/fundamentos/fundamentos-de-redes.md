@@ -513,8 +513,8 @@ Estos documentos externos permiten ampliar los conceptos y consultar las especif
 
 ## Temas relacionados en Red2Blue
 
-- [[01-Fundamentos/fundamentos-linux|Fundamentos de Linux]]
-- [[03-Blue-Team-Operations/introduccion-wazuh|Introducción a Wazuh]]
-- [[05-Writeups/meow-hackthebox|Meow | Hack The Box]]
-- [[05-Writeups/fawn-hackthebox|Fawn | Hack The Box]]
-- [[06-Laboratorios/index|Laboratorios]]
+- [[Ciberseguridad/fundamentos/fundamentos-linux|Fundamentos de Linux]]
+- [[Ciberseguridad/blue-team/introduccion-wazuh|Introducción a Wazuh]]
+- [[Ciberseguridad/writeups/meow-hackthebox|Meow | Hack The Box]]
+- [[Ciberseguridad/writeups/fawn-hackthebox|Fawn | Hack The Box]]
+- [[Ciberseguridad/laboratorios/index|Laboratorios]]

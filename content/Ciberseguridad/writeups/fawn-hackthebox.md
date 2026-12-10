@@ -190,6 +190,6 @@ La VPN proporciona la ruta al laboratorio y `ping` confirma que Fawn responde du
 
 ## Temas relacionados en Red2Blue
 
-- [[01-Fundamentos/fundamentos-de-redes|Fundamentos de Redes para Ciberseguridad]]
-- [[05-Writeups/meow-hackthebox|Meow | Hack The Box]]
-- [[05-Writeups/anonymous-tryhackme|Anonymous | TryHackMe]]
+- [[Ciberseguridad/fundamentos/fundamentos-de-redes|Fundamentos de Redes para Ciberseguridad]]
+- [[Ciberseguridad/writeups/meow-hackthebox|Meow | Hack The Box]]
+- [[Ciberseguridad/writeups/anonymous-tryhackme|Anonymous | TryHackMe]]

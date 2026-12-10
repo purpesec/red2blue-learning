@@ -1212,7 +1212,7 @@ Sobre este tema, se han probado dos escenarios de ataque de muestra y se ha expl
 
 ## Temas relacionados en Red2Blue
 
-- [[01-Fundamentos/fundamentos-de-redes|Fundamentos de Redes para Ciberseguridad]]
-- [[01-Fundamentos/fundamentos-linux|Fundamentos de Linux]]
-- [[04-Analisis-de-Malware/fundamentos-analisis-malware|Fundamentos del análisis de malware]]
-- [[06-Laboratorios/index|Laboratorios]]
+- [[Ciberseguridad/fundamentos/fundamentos-de-redes|Fundamentos de Redes para Ciberseguridad]]
+- [[Ciberseguridad/fundamentos/fundamentos-linux|Fundamentos de Linux]]
+- [[Ciberseguridad/malware/fundamentos-analisis-malware|Fundamentos del análisis de malware]]
+- [[Ciberseguridad/laboratorios/index|Laboratorios]]

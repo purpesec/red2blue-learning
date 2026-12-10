@@ -18,37 +18,37 @@ esos conceptos a máquinas de práctica.
 Este repositorio es la fuente del blog y su índice. La portada del sitio es el
 mapa de la ruta y cada sección tiene su página de entrada.
 
-## Ruta de aprendizaje
+## Ciberseguridad
 
-### [01 · Fundamentos](https://purpesec.github.io/red2blue-learning/01-Fundamentos/)
+### [Fundamentos](https://purpesec.github.io/red2blue-learning/Ciberseguridad/fundamentos/)
 
-- [Fundamentos de Redes para Ciberseguridad](https://purpesec.github.io/red2blue-learning/01-Fundamentos/fundamentos-de-redes)
-- [Fundamentos de Linux](https://purpesec.github.io/red2blue-learning/01-Fundamentos/fundamentos-linux)
+- [Fundamentos de Redes para Ciberseguridad](https://purpesec.github.io/red2blue-learning/Ciberseguridad/fundamentos/fundamentos-de-redes)
+- [Fundamentos de Linux](https://purpesec.github.io/red2blue-learning/Ciberseguridad/fundamentos/fundamentos-linux)
 
-### [02 · Red Team Operations](https://purpesec.github.io/red2blue-learning/02-Red-Team-Operations/)
+### [Red Team](https://purpesec.github.io/red2blue-learning/Ciberseguridad/red-team/)
 
-- [Enumeración local para escalada de privilegios en Linux y Windows](https://purpesec.github.io/red2blue-learning/02-Red-Team-Operations/enumeracion-local-escalada-privilegios)
+- [Enumeración local para escalada de privilegios en Linux y Windows](https://purpesec.github.io/red2blue-learning/Ciberseguridad/red-team/enumeracion-local-escalada-privilegios)
 
-### [03 · Blue Team Operations](https://purpesec.github.io/red2blue-learning/03-Blue-Team-Operations/)
+### [Blue Team](https://purpesec.github.io/red2blue-learning/Ciberseguridad/blue-team/)
 
-- [Introducción a Wazuh](https://purpesec.github.io/red2blue-learning/03-Blue-Team-Operations/introduccion-wazuh)
+- [Introducción a Wazuh](https://purpesec.github.io/red2blue-learning/Ciberseguridad/blue-team/introduccion-wazuh)
 
-### [04 · Análisis de malware](https://purpesec.github.io/red2blue-learning/04-Analisis-de-Malware/)
+### [Análisis de malware](https://purpesec.github.io/red2blue-learning/Ciberseguridad/malware/)
 
-- [Fundamentos del análisis de malware](https://purpesec.github.io/red2blue-learning/04-Analisis-de-Malware/fundamentos-analisis-malware)
-- [Montar un laboratorio de análisis de malware con FLARE-VM](https://purpesec.github.io/red2blue-learning/04-Analisis-de-Malware/instalar-flare-vm-laboratorio-malware)
-- [Windows Internals para análisis de malware](https://purpesec.github.io/red2blue-learning/04-Analisis-de-Malware/windows-internals-analisis-malware)
+- [Fundamentos del análisis de malware](https://purpesec.github.io/red2blue-learning/Ciberseguridad/malware/fundamentos-analisis-malware)
+- [Montar un laboratorio de análisis de malware con FLARE-VM](https://purpesec.github.io/red2blue-learning/Ciberseguridad/malware/instalar-flare-vm-laboratorio-malware)
+- [Windows Internals para análisis de malware](https://purpesec.github.io/red2blue-learning/Ciberseguridad/malware/windows-internals-analisis-malware)
 
-### [05 · Writeups](https://purpesec.github.io/red2blue-learning/05-Writeups/)
+### [Writeups](https://purpesec.github.io/red2blue-learning/Ciberseguridad/writeups/)
 
-- [Meow | Hack The Box](https://purpesec.github.io/red2blue-learning/05-Writeups/meow-hackthebox)
-- [Fawn | Hack The Box](https://purpesec.github.io/red2blue-learning/05-Writeups/fawn-hackthebox)
-- [Anonymous | TryHackMe](https://purpesec.github.io/red2blue-learning/05-Writeups/anonymous-tryhackme)
-- [Unprotected admin functionality | PortSwigger](https://purpesec.github.io/red2blue-learning/05-Writeups/unprotected-admin-functionality-portswigger)
+- [Meow | Hack The Box](https://purpesec.github.io/red2blue-learning/Ciberseguridad/writeups/meow-hackthebox)
+- [Fawn | Hack The Box](https://purpesec.github.io/red2blue-learning/Ciberseguridad/writeups/fawn-hackthebox)
+- [Anonymous | TryHackMe](https://purpesec.github.io/red2blue-learning/Ciberseguridad/writeups/anonymous-tryhackme)
+- [Unprotected admin functionality | PortSwigger](https://purpesec.github.io/red2blue-learning/Ciberseguridad/writeups/unprotected-admin-functionality-portswigger)
 
-### [06 · Laboratorios](https://purpesec.github.io/red2blue-learning/06-Laboratorios/)
+### [Laboratorios](https://purpesec.github.io/red2blue-learning/Ciberseguridad/laboratorios/)
 
-- [Salas vinculadas y binario de práctica `demo_x86.exe`](https://purpesec.github.io/red2blue-learning/06-Laboratorios/)
+- [Salas vinculadas y binario de práctica `demo_x86.exe`](https://purpesec.github.io/red2blue-learning/Ciberseguridad/laboratorios/)
 
 ## Licencias
 
