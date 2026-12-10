@@ -30,7 +30,7 @@ jobs:
         run: npm ci
       - name: Compilar Quartz
         run: npx quartz build
-      - name: Postbuild: Markdown crudo e índice de búsqueda
+      - name: Generar Markdown crudo e índice de búsqueda
         run: node scripts/postbuild.mjs
       - name: Subir artefacto de Pages
         uses: actions/upload-pages-artifact@v3
