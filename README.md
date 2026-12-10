@@ -6,11 +6,16 @@ Repositorio de aprendizaje sobre ciberseguridad en español
 
 [Visitar el blog](https://purpesec.github.io/red2blue-learning/)
 
-## [Ciberseguridad](https://purpesec.github.io/red2blue-learning/Ciberseguridad/)
+## Writeups
 
-- [Fundamentos](https://purpesec.github.io/red2blue-learning/Ciberseguridad/fundamentos/): redes y Linux.
-- [Blue Team](https://purpesec.github.io/red2blue-learning/Ciberseguridad/blue-team/): monitorización y detección con Wazuh.
-- [Red Team](https://purpesec.github.io/red2blue-learning/Ciberseguridad/red-team/): enumeración local en Linux y Windows.
-- [Análisis de malware](https://purpesec.github.io/red2blue-learning/Ciberseguridad/malware/): análisis de muestras, FLARE-VM y componentes internos de Windows.
-- [Writeups](https://purpesec.github.io/red2blue-learning/Ciberseguridad/writeups/): ejercicios resueltos de Hack The Box, TryHackMe y PortSwigger.
-- [Laboratorios](https://purpesec.github.io/red2blue-learning/Ciberseguridad/laboratorios/): salas y archivos de práctica.
+| Plataforma | Laboratorios resueltos |
+| --- | --- |
+| Hack The Box | [Meow](https://purpesec.github.io/red2blue-learning/Ciberseguridad/writeups/meow-hackthebox) · [Fawn](https://purpesec.github.io/red2blue-learning/Ciberseguridad/writeups/fawn-hackthebox) |
+| TryHackMe | [Anonymous](https://purpesec.github.io/red2blue-learning/Ciberseguridad/writeups/anonymous-tryhackme) |
+| PortSwigger | [Unprotected admin functionality](https://purpesec.github.io/red2blue-learning/Ciberseguridad/writeups/unprotected-admin-functionality-portswigger) |
+
+[Ver todos los writeups](https://purpesec.github.io/red2blue-learning/Ciberseguridad/writeups/) · [Material de laboratorio](https://purpesec.github.io/red2blue-learning/Ciberseguridad/laboratorios/)
+
+## Teoría de consulta
+
+[Redes y Linux](https://purpesec.github.io/red2blue-learning/Ciberseguridad/fundamentos/) · [Blue Team](https://purpesec.github.io/red2blue-learning/Ciberseguridad/blue-team/) · [Red Team](https://purpesec.github.io/red2blue-learning/Ciberseguridad/red-team/) · [Análisis de malware](https://purpesec.github.io/red2blue-learning/Ciberseguridad/malware/)
