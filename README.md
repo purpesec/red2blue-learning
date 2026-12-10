@@ -11,7 +11,7 @@ Repositorio de aprendizaje sobre ciberseguridad en español
 | Plataforma | Laboratorios resueltos |
 | --- | --- |
 | Hack The Box | [Meow](https://purpesec.github.io/red2blue-learning/Ciberseguridad/writeups/meow-hackthebox) · [Fawn](https://purpesec.github.io/red2blue-learning/Ciberseguridad/writeups/fawn-hackthebox) |
-| TryHackMe | [Anonymous](https://purpesec.github.io/red2blue-learning/Ciberseguridad/writeups/anonymous-tryhackme) |
+| TryHackMe | [Anonymous](https://purpesec.github.io/red2blue-learning/Ciberseguridad/writeups/anonymous-tryhackme) · [Wazuh](https://purpesec.github.io/red2blue-learning/Ciberseguridad/writeups/wazuh-tryhackme) |
 | PortSwigger | [Unprotected admin functionality](https://purpesec.github.io/red2blue-learning/Ciberseguridad/writeups/unprotected-admin-functionality-portswigger) |
 
 [Ver todos los writeups](https://purpesec.github.io/red2blue-learning/Ciberseguridad/writeups/) · [Material de laboratorio](estudio/laboratorios/)
