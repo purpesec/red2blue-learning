@@ -16,7 +16,7 @@ Repositorio de aprendizaje sobre ciberseguridad en español
 
 [Ver todos los writeups](https://purpesec.github.io/red2blue-learning/Ciberseguridad/writeups/) · [Material de laboratorio](estudio/laboratorios/)
 
-## Material de estudio en GitHub
+## Guias de estudio
 
 - [Fundamentos de redes y Linux](estudio/fundamentos/)
 - [Blue Team](estudio/blue-team/)
