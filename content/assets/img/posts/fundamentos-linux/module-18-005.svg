@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="256" viewBox="0 0 960 256" role="img" aria-labelledby="title desc">
+<title id="title">Tubería: filtrar rutas de configuración</title>
+<desc id="desc">$ find /etc -name &quot;*.conf&quot; 2&gt;/dev/null | grep systemd; /etc/systemd/system.conf; /etc/systemd/journald.conf; .... Solo se muestran las rutas que contienen systemd.</desc>
+<rect width="960" height="256" rx="12" fill="#111827"/>
+<rect width="960" height="48" rx="12" fill="#283548"/>
+<text x="24" y="31" font-family="sans-serif" font-size="19" fill="#f8fafc">Tubería: filtrar rutas de configuración</text>
+<text x="24" y="80" font-family="monospace" font-size="16" fill="#c9f3dd">$ find /etc -name &quot;*.conf&quot; 2&gt;/dev/null | grep systemd</text>
+<text x="24" y="114" font-family="monospace" font-size="16" fill="#c9f3dd">/etc/systemd/system.conf</text>
+<text x="24" y="148" font-family="monospace" font-size="16" fill="#c9f3dd">/etc/systemd/journald.conf</text>
+<text x="24" y="182" font-family="monospace" font-size="16" fill="#c9f3dd">...</text>
+<text x="24" y="236" font-family="sans-serif" font-size="14" fill="#a9b8ca">Solo se muestran las rutas que contienen systemd.</text>
+</svg>

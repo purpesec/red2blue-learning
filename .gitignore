@@ -1,3 +1,15 @@
+# Dependencias y salida de Quartz
+node_modules
+public
+prof
+tsconfig.tsbuildinfo
+.quartz-cache
+
+# Contenido privado y borradores
+private/
+.obsidian
+templates
+
 # Entornos de laboratorio
 *.ova
 *.vmdk
@@ -27,3 +39,7 @@ Thumbs.db
 .agents/
 .kilo/
 .skills/
+
+# Replit
+.replit
+replit.nix

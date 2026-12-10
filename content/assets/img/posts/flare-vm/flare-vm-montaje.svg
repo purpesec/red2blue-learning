@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="flare-arch-title flare-arch-desc">
+  <title id="flare-arch-title">Arquitectura del laboratorio FLARE-VM</title>
+  <desc id="flare-arch-desc">VirtualBox se ejecuta en el anfitrión y contiene una VM Windows con FLARE-VM. Durante la instalación la VM usa NAT para descargar paquetes desde Internet. Durante el análisis se sustituye NAT por la red interna CMA-LAB, a la que puede conectarse una VM REMnux opcional para simular servicios. Las instantáneas guardan el estado de Windows anterior a FLARE-VM y la base aislada posterior.</desc>
+  <defs>
+    <marker id="arch-arrow" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0 0 9 3.5 0 7" fill="#526985"/></marker>
+    <marker id="arch-arrow-start" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse"><path d="M0 0 9 3.5 0 7" fill="#526985"/></marker>
+    <style>
+      text { font-family: 'Segoe Print', 'Comic Sans MS', sans-serif; fill: #253047; }
+      .title { font-size: 29px; font-weight: 600; }
+      .small { font-size: 17px; fill: #607087; }
+      .label { font-size: 21px; font-weight: 600; }
+      .body { font-size: 19px; }
+      .center { text-anchor: middle; }
+      .link { fill: none; stroke: #526985; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arch-arrow); }
+      .both { marker-start: url(#arch-arrow-start); }
+      .dashed { stroke-dasharray: 7 6; }
+      .box { stroke-width: 2; }
+    </style>
+  </defs>
+  <rect width="1200" height="900" rx="18" fill="#fbfaf7"/>
+  <text x="600" y="48" class="title center">FLARE-VM / ARQUITECTURA DEL LABORATORIO</text>
+  <text x="600" y="79" class="small center">Instalación con NAT · Análisis en red interna</text>
+
+  <rect x="42" y="205" width="1116" height="630" rx="16" fill="#f1f5fa" stroke="#9aacc0" stroke-width="2" stroke-dasharray="9 7"/>
+  <text x="68" y="240" class="small">EQUIPO ANFITRIÓN · VirtualBox</text>
+
+  <path d="M600 174 V230 Q600 238 592 238 H302 Q294 238 294 246 V278" class="link dashed"/>
+  <path d="M472 440 H568" class="link both"/>
+  <path d="M776 440 H840" class="link both dashed"/>
+
+  <rect x="416" y="98" width="368" height="76" rx="10" class="box" fill="#ffffff" stroke="#9aacc0"/>
+  <text x="600" y="128" class="label center">INTERNET</text>
+  <text x="600" y="155" class="small center">Repositorios y paquetes</text>
+  <rect x="640" y="184" width="465" height="43" rx="6" fill="#fff0bf" stroke="#d7b75e"/>
+  <text x="872" y="211" class="small center">NAT: solo instalación y mantenimiento limpio</text>
+
+  <rect x="80" y="282" width="392" height="292" rx="14" class="box" fill="#ffffff" stroke="#527da8"/>
+  <text x="276" y="317" class="label center" fill="#315c88">VM WINDOWS / FLARE-VM</text>
+  <text x="276" y="345" class="small center">Cuenta exclusiva del laboratorio</text>
+  <rect x="114" y="370" width="324" height="76" rx="8" class="box" fill="#dbeafe" stroke="#7ba6cf"/>
+  <text x="276" y="400" class="label center">Windows</text>
+  <text x="276" y="427" class="small center">Sistema invitado</text>
+  <rect x="114" y="466" width="324" height="76" rx="8" class="box" fill="#fff0bf" stroke="#d7b75e"/>
+  <text x="276" y="496" class="label center">FLARE-VM</text>
+  <text x="276" y="523" class="small center">Herramientas de análisis</text>
+
+  <rect x="568" y="382" width="208" height="116" rx="10" class="box" fill="#d8f3df" stroke="#70a881"/>
+  <text x="672" y="416" class="label center">RED INTERNA</text>
+  <text x="672" y="445" class="body center">CMA-LAB</text>
+  <text x="672" y="474" class="small center">Sin salida externa</text>
+  <text x="520" y="406" class="small center">Análisis</text>
+  <text x="808" y="406" class="small center">Opcional</text>
+
+  <rect x="840" y="382" width="260" height="116" rx="10" fill="#ffffff" stroke="#9aacc0" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="970" y="416" class="label center">REMnux</text>
+  <text x="970" y="445" class="body center">INetSim</text>
+  <text x="970" y="474" class="small center">Servicios simulados</text>
+
+  <text x="600" y="629" class="small center">INSTANTÁNEAS DE VIRTUALBOX</text>
+  <rect x="104" y="650" width="396" height="105" rx="10" class="box" fill="#ffffff" stroke="#9aacc0"/>
+  <text x="302" y="685" class="label center">Windows limpio</text>
+  <text x="302" y="714" class="small center">Anterior a FLARE-VM</text>
+  <text x="302" y="738" class="small center">Permite repetir la instalación</text>
+  <rect x="700" y="650" width="396" height="105" rx="10" class="box" fill="#ffffff" stroke="#70a881"/>
+  <text x="898" y="685" class="label center">FLARE-VM lista</text>
+  <text x="898" y="714" class="small center">Base aislada y comprobada</text>
+  <text x="898" y="738" class="small center">Restaurar antes de cada práctica</text>
+  <text x="600" y="802" class="small center">Durante el análisis: sin NAT, puente, carpetas ni portapapeles compartidos</text>
+  <text x="600" y="872" class="small center">REMnux e INetSim se muestran como ampliación opcional</text>
+</svg>

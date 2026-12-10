@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="256" viewBox="0 0 960 256" role="img" aria-labelledby="title desc">
+<title id="title">Escritorio VNC a través de un túnel SSH</title>
+<desc id="desc">$ ssh -L 5901:127.0.0.1:5901 -N user@remote; $ vncviewer 127.0.0.1:5901; Visor local → túnel SSH → VNC remoto :1; Escritorio remoto: terminal ejecutando id. VNC comparte la sesión de escritorio remoto.</desc>
+<rect width="960" height="256" rx="12" fill="#111827"/>
+<rect width="960" height="48" rx="12" fill="#283548"/>
+<text x="24" y="31" font-family="sans-serif" font-size="19" fill="#f8fafc">Escritorio VNC a través de un túnel SSH</text>
+<text x="24" y="80" font-family="monospace" font-size="16" fill="#c9f3dd">$ ssh -L 5901:127.0.0.1:5901 -N user@remote</text>
+<text x="24" y="114" font-family="monospace" font-size="16" fill="#c9f3dd">$ vncviewer 127.0.0.1:5901</text>
+<text x="24" y="148" font-family="monospace" font-size="16" fill="#c9f3dd">Visor local → túnel SSH → VNC remoto :1</text>
+<text x="24" y="182" font-family="monospace" font-size="16" fill="#c9f3dd">Escritorio remoto: terminal ejecutando id</text>
+<text x="24" y="236" font-family="sans-serif" font-size="14" fill="#a9b8ca">VNC comparte la sesión de escritorio remoto.</text>
+</svg>
