@@ -2,11 +2,11 @@
 
 # Red2Blue Learning
 
-Blog de ciberseguridad en español y ruta de aprendizaje asociada: writeups,
+Blog de ciberseguridad en español y su ruta de aprendizaje asociada: writeups,
 guías técnicas y apuntes sobre fundamentos, red team, blue team y análisis de
 malware.
 
-Sitio publicado: <https://purpesec.github.io/red2blue-learning/>
+**Blog:** <https://purpesec.github.io/red2blue-learning/>
 
 ## Acerca de
 
@@ -15,61 +15,40 @@ una ruta de aprendizaje: primero redes y Linux, después seguridad ofensiva,
 operaciones defensivas o análisis de malware, y finalmente writeups que aplican
 esos conceptos a máquinas de práctica.
 
-La portada del sitio (`content/index.md`) es el índice de la ruta. Cada carpeta
-numerada de `content/` es una sección con su propia página de entrada.
+Este repositorio es la fuente del blog y su índice. La portada del sitio es el
+mapa de la ruta y cada sección tiene su página de entrada.
 
-## Estructura
+## Ruta de aprendizaje
 
-```text
-content/                     Contenido del sitio en Markdown
-  01-Fundamentos/
-  02-Red-Team-Operations/
-  03-Blue-Team-Operations/
-  04-Analisis-de-Malware/
-  05-Writeups/
-  06-Laboratorios/
-quartz/                      Motor de Quartz 4 (código de terceros, MIT)
-scripts/postbuild.mjs        Copia el Markdown a public/raw/ y arma search.json
-quartz.config.ts             Título, idioma, tema y plugins del sitio
-quartz.layout.ts             Cabecera, pie y disposición de la página
-labs/binaries/               Binarios de práctica para análisis aislado
-```
+### [01 · Fundamentos](https://purpesec.github.io/red2blue-learning/01-Fundamentos/)
 
-## Desarrollo local
+- [Fundamentos de Redes para Ciberseguridad](https://purpesec.github.io/red2blue-learning/01-Fundamentos/fundamentos-de-redes)
+- [Fundamentos de Linux](https://purpesec.github.io/red2blue-learning/01-Fundamentos/fundamentos-linux)
 
-Requiere Node 22 o superior.
+### [02 · Red Team Operations](https://purpesec.github.io/red2blue-learning/02-Red-Team-Operations/)
 
-```bash
-npm ci
-npx quartz build --serve
-```
+- [Enumeración local para escalada de privilegios en Linux y Windows](https://purpesec.github.io/red2blue-learning/02-Red-Team-Operations/enumeracion-local-escalada-privilegios)
 
-El sitio queda en <http://localhost:8080>. Para construir sin servidor:
+### [03 · Blue Team Operations](https://purpesec.github.io/red2blue-learning/03-Blue-Team-Operations/)
 
-```bash
-npx quartz build && node scripts/postbuild.mjs
-```
+- [Introducción a Wazuh](https://purpesec.github.io/red2blue-learning/03-Blue-Team-Operations/introduccion-wazuh)
 
-La salida se escribe en `public/`, que no se versiona.
+### [04 · Análisis de malware](https://purpesec.github.io/red2blue-learning/04-Analisis-de-Malware/)
 
-## Publicación
+- [Fundamentos del análisis de malware](https://purpesec.github.io/red2blue-learning/04-Analisis-de-Malware/fundamentos-analisis-malware)
+- [Montar un laboratorio de análisis de malware con FLARE-VM](https://purpesec.github.io/red2blue-learning/04-Analisis-de-Malware/instalar-flare-vm-laboratorio-malware)
+- [Windows Internals para análisis de malware](https://purpesec.github.io/red2blue-learning/04-Analisis-de-Malware/windows-internals-analisis-malware)
 
-El flujo `.github/workflows/pages-deploy.yml` compila Quartz y despliega en
-GitHub Pages con cada push a `main`. No se publica desde una rama de contenido:
-la rama es `main` directamente.
+### [05 · Writeups](https://purpesec.github.io/red2blue-learning/05-Writeups/)
 
-## Contenido para asistentes
+- [Meow | Hack The Box](https://purpesec.github.io/red2blue-learning/05-Writeups/meow-hackthebox)
+- [Fawn | Hack The Box](https://purpesec.github.io/red2blue-learning/05-Writeups/fawn-hackthebox)
+- [Anonymous | TryHackMe](https://purpesec.github.io/red2blue-learning/05-Writeups/anonymous-tryhackme)
+- [Unprotected admin functionality | PortSwigger](https://purpesec.github.io/red2blue-learning/05-Writeups/unprotected-admin-functionality-portswigger)
 
-`scripts/postbuild.mjs` copia cada archivo Markdown a `public/raw/` y genera
-`public/assets/js/data/search.json`. Eso permite que los asistentes y las
-acciones de "Copiar Markdown" lean los artículos como texto plano.
+### [06 · Laboratorios](https://purpesec.github.io/red2blue-learning/06-Laboratorios/)
 
-## Seguridad
-
-Los artículos sobre análisis de malware describen técnicas y publican binarios
-de práctica. Ejecútalos solo dentro de una máquina virtual aislada, sin acceso a
-la red productiva. El detalle del reporte de problemas está en
-[SECURITY.md](SECURITY.md).
+- [Salas vinculadas y binario de práctica `demo_x86.exe`](https://purpesec.github.io/red2blue-learning/06-Laboratorios/)
 
 ## Licencias
 
@@ -77,5 +56,5 @@ la red productiva. El detalle del reporte de problemas está en
 - **Motor Quartz 4** incluido en `quartz/`: MIT, según
   [quartz/LICENSE.txt](quartz/LICENSE.txt), con copyright de sus autores.
 
-Los criterios editoriales para las referencias de cada artículo están en
-[AGENTS.md](AGENTS.md).
+Los binarios de práctica se ejecutan solo dentro de una máquina virtual aislada.
+El canal de reporte está en [SECURITY.md](SECURITY.md).
