@@ -1,12 +1,4 @@
----
-title: "Fundamentos de Linux"
-date: 2026-11-04
-description: "Una guía práctica sobre los fundamentos de Linux, administración, redes, contenedores y seguridad."
-categories: [Learning, Fundamentos]
-tags: [linux, fundamentals, administration, networking, red-team]
-toc: true
-aliases: ["posts/fundamentos-linux"]
----
+# Fundamentos de Linux
 
 Linux es un núcleo de sistema operativo de código abierto, similar a Unix, creado por Linus Torvalds en 1991. En la actualidad, Linux constituye la base de servidores empresariales, infraestructuras en la nube, entornos de contenedores, sistemas embebidos y herramientas de seguridad. En las operaciones de Red Team y las pruebas de penetración, dominar el funcionamiento interno de Linux, las interfaces de línea de comandos, los controles de seguridad y la administración de sistemas es fundamental para el reconocimiento, la comprensión del entorno, el movimiento lateral y la escalada de privilegios.
 
@@ -1699,8 +1691,8 @@ Los atajos de teclado mejoran significativamente la productividad en la línea d
 
 ## Temas relacionados en Red2Blue
 
-- [[Ciberseguridad/fundamentos/fundamentos-de-redes|Fundamentos de Redes para Ciberseguridad]]
-- [[Ciberseguridad/red-team/enumeracion-local-escalada-privilegios|Enumeración local para escalada de privilegios en Linux y Windows]]
-- [[Ciberseguridad/blue-team/introduccion-wazuh|Introducción a Wazuh]]
-- [[Ciberseguridad/writeups/anonymous-tryhackme|Anonymous | TryHackMe]]
-- [[Ciberseguridad/laboratorios/index|Laboratorios]]
+- [Fundamentos de Redes para Ciberseguridad](fundamentos-de-redes.md)
+- [Enumeración local para escalada de privilegios en Linux y Windows](../red-team/enumeracion-local-escalada-privilegios.md)
+- [Introducción a Wazuh](../blue-team/introduccion-wazuh.md)
+- [Anonymous \| TryHackMe](https://purpesec.github.io/red2blue-learning/Ciberseguridad/writeups/anonymous-tryhackme)
+- [Laboratorios](../laboratorios/README.md)

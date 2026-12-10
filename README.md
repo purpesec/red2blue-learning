@@ -14,8 +14,12 @@ Repositorio de aprendizaje sobre ciberseguridad en español
 | TryHackMe | [Anonymous](https://purpesec.github.io/red2blue-learning/Ciberseguridad/writeups/anonymous-tryhackme) |
 | PortSwigger | [Unprotected admin functionality](https://purpesec.github.io/red2blue-learning/Ciberseguridad/writeups/unprotected-admin-functionality-portswigger) |
 
-[Ver todos los writeups](https://purpesec.github.io/red2blue-learning/Ciberseguridad/writeups/) · [Material de laboratorio](https://purpesec.github.io/red2blue-learning/Ciberseguridad/laboratorios/)
+[Ver todos los writeups](https://purpesec.github.io/red2blue-learning/Ciberseguridad/writeups/) · [Material de laboratorio](estudio/laboratorios/)
 
-## Teoría de consulta
+## Material de estudio en GitHub
 
-[Redes y Linux](https://purpesec.github.io/red2blue-learning/Ciberseguridad/fundamentos/) · [Blue Team](https://purpesec.github.io/red2blue-learning/Ciberseguridad/blue-team/) · [Red Team](https://purpesec.github.io/red2blue-learning/Ciberseguridad/red-team/) · [Análisis de malware](https://purpesec.github.io/red2blue-learning/Ciberseguridad/malware/)
+- [Fundamentos de redes y Linux](estudio/fundamentos/)
+- [Blue Team](estudio/blue-team/)
+- [Red Team](estudio/red-team/)
+- [Análisis de malware](estudio/malware/)
+- [Laboratorios y material de práctica](estudio/laboratorios/)

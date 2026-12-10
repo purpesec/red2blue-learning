@@ -1,12 +1,4 @@
----
-title: "Enumeración local para escalada de privilegios en Linux y Windows"
-date: 2026-11-04
-description: "Guía de enumeración local para identificar posibles rutas de escalada de privilegios en Linux y Windows: usuarios, permisos, servicios y credenciales."
-categories: [Learning, "Red Team Operations"]
-tags: [privilege-escalation, linux, windows, enumeration, red-team, hackthebox, cpts]
-toc: true
-aliases: ["posts/enumeracion-local-escalada-privilegios"]
----
+# Enumeración local para escalada de privilegios en Linux y Windows
 
 Una vez que se obtiene una sesión inicial con privilegios limitados sobre un host (a través de una vulnerabilidad web, una mala configuración de servicio o credenciales comprometidas), el siguiente objetivo operativo consiste en elevar privilegios dentro del sistema operativo.
 
@@ -567,6 +559,6 @@ Este artículo sintetiza los módulos de HTB Academy conservados en el vault, pr
 
 ## Temas relacionados en Red2Blue
 
-- [[Ciberseguridad/fundamentos/fundamentos-linux|Fundamentos de Linux]]
-- [[Ciberseguridad/writeups/anonymous-tryhackme|Anonymous | TryHackMe]]
-- [[Ciberseguridad/laboratorios/index|Laboratorios]]
+- [Fundamentos de Linux](../fundamentos/fundamentos-linux.md)
+- [Anonymous \| TryHackMe](https://purpesec.github.io/red2blue-learning/Ciberseguridad/writeups/anonymous-tryhackme)
+- [Laboratorios](../laboratorios/README.md)

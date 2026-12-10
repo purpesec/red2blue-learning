@@ -123,3 +123,20 @@ if (fs.existsSync(postsAliasDir)) {
 console.log(
   `postbuild: ${mdFiles.length} archivos en public/raw/, ${searchEntries.length} entradas en search.json y ${trailingRedirects} redirecciones /posts/<slug>/`,
 )
+
+// Conservar los enlaces compartidos antes de trasladar el material de estudio a GitHub.
+const studyDir = path.join(ROOT, "estudio")
+for (const file of walkMarkdown(studyDir)) {
+  const rel = path.relative(studyDir, file).split(path.sep).join("/")
+  const url = `https://github.com/purpesec/red2blue-learning/blob/main/estudio/${rel.split("/").map(encodeURIComponent).join("/")}`
+  const html = `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${url}"><a href="${url}">Leer en GitHub</a>\n`
+  const slug = path.basename(file, ".md")
+  const routes = [path.join("Ciberseguridad", path.dirname(rel), slug === "README" ? "index.html" : `${slug}.html`)]
+  if (slug !== "README") routes.push(`posts/${slug}.html`, `posts/${slug}/index.html`)
+  for (const route of routes) {
+    const dest = path.join(PUBLIC_DIR, route)
+    fs.mkdirSync(path.dirname(dest), { recursive: true })
+    // Un futuro writeup puede reutilizar un alias antiguo.
+    if (!fs.existsSync(dest)) fs.writeFileSync(dest, html)
+  }
+}

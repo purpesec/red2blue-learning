@@ -43,7 +43,7 @@ export const defaultContentPageLayout: PageLayout = {
       ],
     }),
     Component.Explorer({
-      title: "Ruta Red2Blue",
+      title: "Writeups",
       folderDefaultState: "open",
       folderClickBehavior: "link",
     }),
@@ -74,7 +74,7 @@ export const defaultListPageLayout: PageLayout = {
       ],
     }),
     Component.Explorer({
-      title: "Ruta Red2Blue",
+      title: "Writeups",
       folderDefaultState: "open",
       folderClickBehavior: "link",
     }),

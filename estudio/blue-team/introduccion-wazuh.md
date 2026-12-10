@@ -1,12 +1,4 @@
----
-title: "Introducción a Wazuh"
-date: 2026-11-04
-description: "Plataforma Wazuh: arquitectura del servidor, instalación de agentes en Windows y Linux, recopilación de logs, dashboard, reglas personalizadas y detección de escenarios de ataque."
-categories: [Learning, "Blue Team Operations"]
-tags: [wazuh, siem, xdr, blue-team, linux]
-toc: true
-aliases: ["posts/introduccion-wazuh"]
----
+# Introducción a Wazuh
 
 # Introducción a Wazuh
 ---
@@ -1212,7 +1204,7 @@ Sobre este tema, se han probado dos escenarios de ataque de muestra y se ha expl
 
 ## Temas relacionados en Red2Blue
 
-- [[Ciberseguridad/fundamentos/fundamentos-de-redes|Fundamentos de Redes para Ciberseguridad]]
-- [[Ciberseguridad/fundamentos/fundamentos-linux|Fundamentos de Linux]]
-- [[Ciberseguridad/malware/fundamentos-analisis-malware|Fundamentos del análisis de malware]]
-- [[Ciberseguridad/laboratorios/index|Laboratorios]]
+- [Fundamentos de Redes para Ciberseguridad](../fundamentos/fundamentos-de-redes.md)
+- [Fundamentos de Linux](../fundamentos/fundamentos-linux.md)
+- [Fundamentos del análisis de malware](../malware/fundamentos-analisis-malware.md)
+- [Laboratorios](../laboratorios/README.md)

@@ -281,7 +281,7 @@ El escaneo dirigido confirmó el acceso anónimo y un directorio escribible. La 
 
 ## Temas relacionados en Red2Blue
 
-- [[Ciberseguridad/fundamentos/fundamentos-linux|Fundamentos de Linux]]
-- [[Ciberseguridad/red-team/enumeracion-local-escalada-privilegios|Enumeración local para escalada de privilegios en Linux y Windows]]
+- [Fundamentos de Linux](https://github.com/purpesec/red2blue-learning/blob/main/estudio/fundamentos/fundamentos-linux.md)
+- [Enumeración local para escalada de privilegios en Linux y Windows](https://github.com/purpesec/red2blue-learning/blob/main/estudio/red-team/enumeracion-local-escalada-privilegios.md)
 - [[Ciberseguridad/writeups/fawn-hackthebox|Fawn | Hack The Box]]
-- [[Ciberseguridad/laboratorios/index|Laboratorios]]
+- [Laboratorios](https://github.com/purpesec/red2blue-learning/blob/main/estudio/laboratorios/README.md)

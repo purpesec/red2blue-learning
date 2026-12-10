@@ -1,13 +1,4 @@
----
-title: "Fundamentos de Redes para Ciberseguridad"
-date: 2026-11-04
-description: "Guía completa de fundamentos de redes: modelos OSI y TCP/IP, direccionamiento IPv4/IPv6, subnetting, VLANs, protocolos esenciales (DNS, DHCP, ARP, TCP/UDP) y análisis defensivo y ofensivo."
-categories: [Learning, Fundamentos]
-tags: [redes, networking, tcp-ip, osi, ipv4, subnetting, vlans, ciberseguridad]
-toc: true
-mermaid: true
-aliases: ["posts/fundamentos-de-redes"]
----
+# Fundamentos de Redes para Ciberseguridad
 
 ## Introducción al Networking en Ciberseguridad
 
@@ -513,8 +504,8 @@ Estos documentos externos permiten ampliar los conceptos y consultar las especif
 
 ## Temas relacionados en Red2Blue
 
-- [[Ciberseguridad/fundamentos/fundamentos-linux|Fundamentos de Linux]]
-- [[Ciberseguridad/blue-team/introduccion-wazuh|Introducción a Wazuh]]
-- [[Ciberseguridad/writeups/meow-hackthebox|Meow | Hack The Box]]
-- [[Ciberseguridad/writeups/fawn-hackthebox|Fawn | Hack The Box]]
-- [[Ciberseguridad/laboratorios/index|Laboratorios]]
+- [Fundamentos de Linux](fundamentos-linux.md)
+- [Introducción a Wazuh](../blue-team/introduccion-wazuh.md)
+- [Meow \| Hack The Box](https://purpesec.github.io/red2blue-learning/Ciberseguridad/writeups/meow-hackthebox)
+- [Fawn \| Hack The Box](https://purpesec.github.io/red2blue-learning/Ciberseguridad/writeups/fawn-hackthebox)
+- [Laboratorios](../laboratorios/README.md)
