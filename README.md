@@ -2,7 +2,9 @@
 
 # Red2Blue Learning
 
-Repositorio de aprendizaje en español donde organizo por tema las guías, los ejercicios y los laboratorios del [blog Red2Blue Learning](https://purpesec.github.io/red2blue-learning/).
+Repositorio de aprendizaje en español donde comparto guías, ejercicios y laboratorios organizados por tema.
+
+[Visitar el blog](https://purpesec.github.io/red2blue-learning/)
 
 ## [Ciberseguridad](https://purpesec.github.io/red2blue-learning/Ciberseguridad/)
 
