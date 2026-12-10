@@ -20,7 +20,7 @@ Trabajamos únicamente sobre la instancia que proporciona Web Security Academy. 
 | Área | Access control |
 | Dificultad | Apprentice |
 
-Las capturas son de [siunam](https://siunam321.github.io/ctf/portswigger-labs/Access-Control/ac-1/), con crédito junto a cada imagen; no corresponden a una sesión propia. El subdominio que aparece en ellas pertenece a esa instancia y debes sustituirlo por el de tu laboratorio.
+Las imágenes de este artículo proceden del [writeup de siunam](https://siunam321.github.io/ctf/portswigger-labs/Access-Control/ac-1/).
 
 ## 2. Preparación
 
@@ -36,8 +36,7 @@ Para comprobar el fallo, mantenemos la aplicación del laboratorio sin iniciar s
 
 La página inicial muestra una tienda con productos y un enlace **My account**. En la captura no aparece un enlace al panel administrativo.
 
-![Página inicial de la tienda del laboratorio Unprotected admin functionality, con productos y el enlace My account](../assets/img/posts/2026-11-05-unprotected-admin-functionality/01-inicio-laboratorio.png)
-_Captura de [siunam: página inicial del laboratorio](https://siunam321.github.io/ctf/portswigger-labs/Access-Control/ac-1/)._
+![Página inicial de la tienda del laboratorio Unprotected admin functionality, con productos y el enlace My account. Imagen de siunam.](../assets/img/posts/2026-11-05-unprotected-admin-functionality/01-inicio-laboratorio.png)
 
 Que el menú no muestre una función no demuestra que el servidor impida utilizarla. Una ruta puede seguir respondiendo cuando la escribimos directamente en la barra de direcciones.
 
@@ -81,8 +80,7 @@ La ruta es relativa al dominio del laboratorio. No hay que abrirla en `portswigg
 
 El panel permite ver los usuarios `carlos` y `wiener`, cada uno con un enlace **Delete**:
 
-![Panel administrator-panel con los usuarios carlos y wiener y sus enlaces Delete; el laboratorio sigue sin resolver](../assets/img/posts/2026-11-05-unprotected-admin-functionality/02-panel-administracion.png)
-_Captura de [siunam: panel administrativo accesible](https://siunam321.github.io/ctf/portswigger-labs/Access-Control/ac-1/)._
+![Panel administrator-panel con los usuarios carlos y wiener y sus enlaces Delete; el laboratorio sigue sin resolver. Imagen de siunam.](../assets/img/posts/2026-11-05-unprotected-admin-functionality/02-panel-administracion.png)
 
 La solución del laboratorio no requiere credenciales de administrador. Al repetir el paso sin una sesión de la tienda, podemos comprobar que la función administrativa queda expuesta a un visitante anónimo.
 
@@ -107,8 +105,7 @@ En el panel pulsamos **Delete** junto a `carlos`. Es una acción destructiva den
 
 La captura de referencia muestra el resultado:
 
-![Panel después de eliminar a carlos, con User deleted successfully, solo wiener en la lista y el estado Solved](../assets/img/posts/2026-11-05-unprotected-admin-functionality/03-laboratorio-resuelto.png)
-_Captura de [siunam: eliminación de carlos y confirmación del laboratorio](https://siunam321.github.io/ctf/portswigger-labs/Access-Control/ac-1/)._
+![Panel después de eliminar a carlos, con User deleted successfully, solo wiener en la lista y el estado Solved. Imagen de siunam.](../assets/img/posts/2026-11-05-unprotected-admin-functionality/03-laboratorio-resuelto.png)
 
 Aparece el mensaje `User deleted successfully!`, `carlos` desaparece de la lista y la cabecera cambia a **Solved**, con el aviso `Congratulations, you solved the lab!`.
 
